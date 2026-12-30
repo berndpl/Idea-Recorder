@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 232" width="720" height="696">
+  <!-- A strawberry in a ring of pale pink plastic. Drawn for this project. The ring: the outline drawn again underneath, fat, with a lighter line on it. -->
+  <defs><linearGradient id="f" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ff5560"/><stop offset="1" stop-color="#dc2338"/></linearGradient></defs>
+  <g fill="#cf7487" stroke="#cf7487" stroke-width="29" stroke-linejoin="round"><path d="M120,36 Q158,14 191,34 Q222,58 207,106 Q186,166 135,205 Q120,215 105,205 Q54,166 33,106 Q18,58 49,34 Q82,14 120,36Z"/></g>
+  <g fill="#fbb9c4" stroke="#fbb9c4" stroke-width="26" stroke-linejoin="round"><path d="M120,36 Q158,14 191,34 Q222,58 207,106 Q186,166 135,205 Q120,215 105,205 Q54,166 33,106 Q18,58 49,34 Q82,14 120,36Z"/></g>
+  <g fill="#ffffff" stroke="#ffffff" stroke-width="17" stroke-linejoin="round" opacity=".5"><path d="M120,36 Q158,14 191,34 Q222,58 207,106 Q186,166 135,205 Q120,215 105,205 Q54,166 33,106 Q18,58 49,34 Q82,14 120,36Z"/></g>
+  <g fill="#fbb9c4" stroke="#fbb9c4" stroke-width="12" stroke-linejoin="round"><path d="M120,36 Q158,14 191,34 Q222,58 207,106 Q186,166 135,205 Q120,215 105,205 Q54,166 33,106 Q18,58 49,34 Q82,14 120,36Z"/></g>
+  <g fill="#cf7487" stroke="#cf7487" stroke-width="4" stroke-linejoin="round"><path d="M120,36 Q158,14 191,34 Q222,58 207,106 Q186,166 135,205 Q120,215 105,205 Q54,166 33,106 Q18,58 49,34 Q82,14 120,36Z"/></g>
+  <g fill="url(#f)"><path d="M120,36 Q158,14 191,34 Q222,58 207,106 Q186,166 135,205 Q120,215 105,205 Q54,166 33,106 Q18,58 49,34 Q82,14 120,36Z"/></g>
+  <path d="M120,26 Q136,20 142,31 Q168,22 184,42 Q166,52 154,51 Q152,70 137,64 Q130,86 120,88 Q110,86 103,64 Q88,70 86,51 Q74,52 56,42 Q72,22 98,31 Q104,20 120,26Z" fill="#5cb447" stroke="#3f8a30" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#ffdf80"><ellipse cx="60" cy="98" rx="5.5" ry="8.5"/><ellipse cx="100" cy="104" rx="5.5" ry="8.5"/><ellipse cx="140" cy="104" rx="5.5" ry="8.5"/><ellipse cx="180" cy="98" rx="5.5" ry="8.5"/><ellipse cx="80" cy="132" rx="5.5" ry="8.5"/><ellipse cx="120" cy="138" rx="5.5" ry="8.5"/><ellipse cx="160" cy="132" rx="5.5" ry="8.5"/><ellipse cx="100" cy="168" rx="5.5" ry="8.5"/><ellipse cx="140" cy="168" rx="5.5" ry="8.5"/><ellipse cx="120" cy="192" rx="5.5" ry="8.5"/></g>
+  <ellipse cx="50" cy="70" rx="19" ry="7.5" transform="rotate(-55 50 70)" fill="#fff" opacity=".6"/>
+</svg>

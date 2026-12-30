@@ -1,0 +1,106 @@
+/* The Recorder itself, for the landing page and the simulator: the case (case.js), its screen and keys, and the cord (strap.js). */
+
+/* Registered, so a new look blends the case and the room from one colour to the next. */
+@property --front { syntax: '<color>'; inherits: true; initial-value: #e7e3da; }
+@property --back { syntax: '<color>'; inherits: true; initial-value: #393b3f; }
+
+.world { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.pose { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d;
+}
+.device, .device * { transform-style: preserve-3d; }
+.device { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.body { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.face { position: absolute; display: block; backface-visibility: hidden; background-color: var(--c); opacity: var(--alpha, 1); }
+.face.front { --c: var(--front); }
+.face.back { --c: var(--back); }
+.face.seam { --c: color-mix(in oklab, var(--back) 45%, #000); }
+.face.bezel { --c: color-mix(in oklab, var(--front) 75%, #000); }
+.preview-rim, .preview-key { position: absolute; background: var(--front); }
+.preview-rim { box-shadow: inset 2px 3px 4px #fff5, inset -3px -4px 5px #0004; }
+.preview-glass { outline: calc(var(--mm) * .55) solid #0003; }
+.preview-key { background: var(--k); border-radius: 50%; }
+.plate { position: absolute; left: 0; top: 0; backface-visibility: hidden; }
+.plate svg { display: block; overflow: visible; }
+.fill-front { fill: var(--front); fill-opacity: var(--alpha, 1); }
+.fill-back { fill: var(--back); fill-opacity: var(--alpha, 1); }
+.glitter { display: none; }
+
+/* Translucent glitter plastic: the far walls show through, and specks flash as the case turns. */
+.translucent .face { backface-visibility: visible; }
+
+
+.sparkle .glitter { display: block; mix-blend-mode: screen; }
+.sparkle .face, .sparkle .back-plate { background-image:
+  radial-gradient(circle at 23% 31%, rgba(255, 255, 255, .9) 0 .45px, transparent 1px),
+  radial-gradient(circle at 71% 64%, rgba(255, 228, 255, .7) 0 .4px, transparent .9px),
+  radial-gradient(circle at 47% 83%, rgba(214, 240, 255, .6) 0 .35px, transparent .8px);
+  background-size: 13px 17px, 19px 11px, 23px 29px;
+  background-position: var(--twinkle-x, 0) var(--twinkle-y, 0), calc(var(--twinkle-y, 0) * -1) var(--twinkle-x, 0), var(--twinkle-x, 0) 0; }
+.back-plate { transform-origin: center; }
+.glass { position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  background: linear-gradient(160deg, #d4d2cb, #c9c7bf); box-shadow: inset 0 0 calc(var(--mm) * .9) rgba(0, 0, 0, .55); }
+.paper { display: block; image-rendering: pixelated; image-rendering: crisp-edges; transform: translateZ(.5px);
+  filter: contrast(1.02); }
+/* E-paper is matte: a paper grain, and the light's reflection only as a wide, faint sheen that moves with the case. */
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; transform: translateZ(.8px); pointer-events: none;
+  opacity: .13; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transform: translateZ(1px); pointer-events: none;
+  background: radial-gradient(85% 70% at var(--sx, 30%) var(--sy, 20%), rgba(255, 255, 255, var(--spec, .08)), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(to bottom, rgba(0, 0, 0, .07), rgba(0, 0, 0, 0) 12%); }
+/* Openings are never flat black: their walls are the case's own colour in shadow, with the far wall catching the light. */
+.port { backface-visibility: hidden; position: absolute; left: 0; top: 0;
+  --wall: color-mix(in srgb, var(--front, #888) 38%, #16181b); --deep: color-mix(in srgb, var(--front, #888) 14%, #0d0f11);
+  background: radial-gradient(70% 90% at 50% 75%, var(--wall), var(--deep) 75%);
+  box-shadow: inset 0 calc(var(--mm) * .35) calc(var(--mm) * .45) rgba(0, 0, 0, .55), 0 0 0 calc(var(--mm) * .08) rgba(255, 255, 255, .12); }
+/* USB-C: a brushed metal shell round a dark tongue. */
+.port.usb { background: linear-gradient(to bottom, #1b1e22, #2a2e33 55%, #3c4147);
+  box-shadow: inset 0 0 0 calc(var(--mm) * .32) #a3a8ad, inset 0 calc(var(--mm) * .45) calc(var(--mm) * .35) calc(var(--mm) * .3) rgba(0, 0, 0, .5),
+    0 0 0 calc(var(--mm) * .1) rgba(0, 0, 0, .25); }
+.port.usb::after { content: ""; position: absolute; left: 24%; right: 24%; top: 40%; bottom: 36%; border-radius: calc(var(--mm) * .2);
+  background: linear-gradient(to bottom, #4a5057, #262a2f); }
+.hole { fill: color-mix(in srgb, var(--front, #888) 30%, #121416); }
+.hole-lit { fill: color-mix(in srgb, var(--front, #888) 62%, #2a2c2f); }
+.port.pin { border-radius: 50%; }
+
+.key { position: absolute; left: 0; top: 0; width: 0; height: 0; cursor: pointer; touch-action: none; }   /* a hold may drift */
+.key .hole { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) translateZ(.02px); border-radius: 999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--front, #888) 22%, #101214) 60%, color-mix(in srgb, var(--front, #888) 48%, #222428));
+  box-shadow: inset 0 calc(var(--mm) * .12) calc(var(--mm) * .2) rgba(0, 0, 0, .5); }
+.key .cap { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: transform .09s ease-out; }
+/* Matte plastic, lit by the same light as the case; always opaque, also on a translucent case. */
+.face.keycap { --c: var(--k); opacity: 1; }
+.key .core { position: absolute; left: 0; top: 0; border-radius: 999px; background: var(--k); }
+.key-select { --k: var(--select); }
+.key-switch { --k: var(--switch); }
+.key.down .cap { transform: translateZ(calc(var(--mm) * -.5)); }
+
+.shadow { position: absolute; left: 0; top: 0; width: calc(var(--mm) * 46); height: calc(var(--mm) * 54); translate: -50% -50%;
+  border-radius: calc(var(--mm) * 8); background: rgba(0, 0, 0, .55); filter: blur(calc(var(--mm) * 2.6));
+  transform: translateZ(calc(var(--mm) * -9)); transition: opacity .5s; pointer-events: none; }
+
+/* Gestures as marks: press a dot, hold a long dot, press twice two dots. */
+.g { display: inline-flex; gap: 3px; align-items: center; }
+.g::before, .g.twice::after { content: ""; display: block; height: .45em; width: .45em; border-radius: 999px; background: currentColor; }
+.g.hold::before { width: 1.3em; }
+
+/* The strap: cord, bead and charm, placed by strap.js in the view's space. */
+.strap, .strap * { transform-style: preserve-3d; pointer-events: none; }
+.strap { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.strap > div { position: absolute; left: 0; top: 0; }
+.strap .cord { border-radius: 999px; background:
+  repeating-linear-gradient(115deg, rgba(255, 255, 255, .22) 0 1.2px, transparent 1.2px 3.4px, rgba(0, 0, 0, .14) 3.4px 4.4px, transparent 4.4px 5.4px),
+  linear-gradient(to bottom, #f1eadb, #c9bda5 55%, #8c826f); }
+/* From the stopper into the charm. */
+.strap .hook { border-radius: 999px; background: linear-gradient(to bottom, var(--cord, #f1ebdc), color-mix(in oklab, var(--cord, #f1ebdc) 65%, #000)); }
+.strap .bead { border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--bead, #b9783d) 45%, #fff),
+  var(--bead, #b9783d) 55%, color-mix(in oklab, var(--bead, #b9783d) 55%, #000)); }
+.strap .charm > svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .4px .5px rgba(0, 0, 0, .35)); }
+.strap .charm.back > svg { filter: brightness(.82) drop-shadow(0 .4px .5px rgba(0, 0, 0, .35)); }
+.strap .charm-rim > svg { display: block; width: 100%; height: 100%; overflow: visible;
+  filter: brightness(.72); }
+.port.strap-hole { background: radial-gradient(80% 90% at 50% 70%, var(--wall), var(--deep) 80%); }
+
+/* Drag the charm on its cord. */
+.strap .charm { pointer-events: auto; cursor: grab; touch-action: none; backface-visibility: hidden; }
+.strap.grabbing .charm { cursor: grabbing; }

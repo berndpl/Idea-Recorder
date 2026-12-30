@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 216" width="720" height="648">
+  <!-- A ginger cat in a ring of cream plastic. Drawn for this project. The ring: the outline drawn again underneath, fat, with a lighter line on it. -->
+  <defs><linearGradient id="f" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f28c1e"/></linearGradient><clipPath id="c"><path d="M38,26 Q41,16 51,22 L88,42 Q120,35 152,42 L189,22 Q199,16 202,26 L207,86 Q222,110 220,140 Q212,200 120,200 Q28,200 20,140 Q18,110 33,86Z"/></clipPath></defs>
+  <g fill="#c9a877" stroke="#c9a877" stroke-width="29" stroke-linejoin="round"><path d="M38,26 Q41,16 51,22 L88,42 Q120,35 152,42 L189,22 Q199,16 202,26 L207,86 Q222,110 220,140 Q212,200 120,200 Q28,200 20,140 Q18,110 33,86Z"/></g>
+  <g fill="#fbe1b8" stroke="#fbe1b8" stroke-width="26" stroke-linejoin="round"><path d="M38,26 Q41,16 51,22 L88,42 Q120,35 152,42 L189,22 Q199,16 202,26 L207,86 Q222,110 220,140 Q212,200 120,200 Q28,200 20,140 Q18,110 33,86Z"/></g>
+  <g fill="#ffffff" stroke="#ffffff" stroke-width="17" stroke-linejoin="round" opacity=".5"><path d="M38,26 Q41,16 51,22 L88,42 Q120,35 152,42 L189,22 Q199,16 202,26 L207,86 Q222,110 220,140 Q212,200 120,200 Q28,200 20,140 Q18,110 33,86Z"/></g>
+  <g fill="#fbe1b8" stroke="#fbe1b8" stroke-width="12" stroke-linejoin="round"><path d="M38,26 Q41,16 51,22 L88,42 Q120,35 152,42 L189,22 Q199,16 202,26 L207,86 Q222,110 220,140 Q212,200 120,200 Q28,200 20,140 Q18,110 33,86Z"/></g>
+  <g fill="#c9a877" stroke="#c9a877" stroke-width="4" stroke-linejoin="round"><path d="M38,26 Q41,16 51,22 L88,42 Q120,35 152,42 L189,22 Q199,16 202,26 L207,86 Q222,110 220,140 Q212,200 120,200 Q28,200 20,140 Q18,110 33,86Z"/></g>
+  <g fill="url(#f)"><path d="M38,26 Q41,16 51,22 L88,42 Q120,35 152,42 L189,22 Q199,16 202,26 L207,86 Q222,110 220,140 Q212,200 120,200 Q28,200 20,140 Q18,110 33,86Z"/></g>
+  <path d="M49,36 L80,53 Q56,64 47,84Z M191,36 L160,53 Q184,64 193,84Z" fill="#ff9d93"/>
+  <ellipse cx="120" cy="190" rx="76" ry="55" fill="#ffe3b4" clip-path="url(#c)"/>
+  <circle cx="80" cy="112" r="12.5" fill="#221a1c"/><circle cx="76.0" cy="107.0" r="4.2" fill="#fff"/><circle cx="160" cy="112" r="12.5" fill="#221a1c"/><circle cx="156.0" cy="107.0" r="4.2" fill="#fff"/>
+  <path d="M110,129 h20 q3,1 1,4 l-8,8 q-3,2 -6,0 l-8,-8 q-2,-3 1,-4Z" fill="#4a2616"/><path d="M100,145 Q104,158 120,147 Q136,158 140,145" fill="none" stroke="#4a2616" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28,122 L52,126 M29,142 L52,140 M35,162 L55,153 M212,122 L188,126 M211,142 L188,140 M205,162 L185,153" stroke="#4a2616" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="72" cy="66" rx="19" ry="7.5" transform="rotate(-35 72 66)" fill="#fff" opacity=".6"/>
+</svg>

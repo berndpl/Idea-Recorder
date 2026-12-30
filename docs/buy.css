@@ -1,0 +1,91 @@
+/* The Buy page: one question at a time, in the same dark room as the Recorder's page. */
+:root {
+  --ink: #f4f1ea;
+  --muted: rgba(244, 241, 234, .62);
+  --select: #e5675e;
+  --switch: #f4d46a;
+  --bg0: #0d1013;
+  --bg1: #1b2228;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font: 16px/1.5 var(--font, ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif);
+  color: var(--ink); background: var(--bg0); -webkit-font-smoothing: antialiased;
+}
+.room { position: fixed; inset: 0; z-index: -1;
+  background: radial-gradient(120% 90% at 30% 10%, color-mix(in oklab, var(--select) 14%, var(--bg1)) 0%, var(--bg0) 62%); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.top { padding: max(16px, env(safe-area-inset-top)) 20px 0; }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 13px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 600;
+  background: color-mix(in oklab, var(--ink) 8%, transparent); transition: background .2s; }
+.back:hover { background: color-mix(in oklab, var(--ink) 14%, transparent); }
+.back svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+main { display: grid; place-items: center; padding: 4vh 20px 12vh; }
+.ask { width: min(640px, 100%); }
+h1 { margin: 0; font-size: clamp(40px, 7vw, 64px); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; }
+.lede { margin: 14px 0 34px; color: var(--muted); font-size: 18px; }
+h2 { margin: 0 0 14px; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+
+/* Yes / Maybe / No: one pill, like the switcher on the Recorder's page. */
+.would { display: inline-flex; gap: 4px; margin: 0 0 40px; padding: 5px; border: 0; border-radius: 999px;
+  background: color-mix(in oklab, var(--ink) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent); }
+.would label { position: relative; cursor: pointer; }
+.would input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.would span { display: block; padding: 11px 26px; border-radius: 999px; font-weight: 650; font-size: 17px; color: var(--muted);
+  transition: background .2s, color .2s; }
+.would input:checked + span { background: var(--ink); color: var(--bg0); }
+.would input:focus-visible + span { outline: 2px solid var(--switch); outline-offset: 2px; }
+
+/* The price: a big number and a slider with a red thumb, Select's colour. */
+.worth { margin-bottom: 40px; transition: opacity .3s; }
+.worth.off { opacity: .35; }
+.amount { display: block; margin: 0 0 6px; font-size: clamp(56px, 11vw, 84px); font-weight: 800; letter-spacing: -.04em; line-height: 1;
+  font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; height: 36px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer;
+  --p: 39.5%; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px;
+  background: linear-gradient(to right, var(--select) var(--p), color-mix(in oklab, var(--ink) 16%, transparent) var(--p)); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: color-mix(in oklab, var(--ink) 16%, transparent); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--select); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%;
+  background: var(--select); box-shadow: 0 2px 8px rgba(0, 0, 0, .4), inset 0 -2px 0 rgba(0, 0, 0, .15); }
+input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--select);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--switch); outline-offset: 3px; }
+.ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+
+/* The address and Send. */
+.row { display: flex; gap: 8px; }
+input[type="email"] { flex: 1; min-width: 0; padding: 14px 18px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; color: var(--ink);
+  background: color-mix(in oklab, var(--ink) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent); }
+input[type="email"]::placeholder { color: color-mix(in oklab, var(--ink) 38%, transparent); }
+input[type="email"]:focus { outline: none; box-shadow: inset 0 0 0 2px var(--switch); }
+input[type="email"][aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--select); }
+button[type="submit"] { padding: 14px 26px; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer;
+  color: var(--bg0); background: var(--ink); transition: background .2s; }
+button[type="submit"]:hover, button[type="submit"]:focus-visible { background: color-mix(in oklab, var(--ink) 86%, var(--select)); }
+button[type="submit"]:disabled { opacity: .6; cursor: default; }
+.fine { margin: 10px 4px 0; color: var(--muted); font-size: 13px; }
+.fine.error { color: var(--select); }
+.optional { margin-left: 6px; color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.privacy { margin: 14px 4px 0; color: var(--muted); font-size: 13px; }
+.privacy summary { width: fit-content; cursor: pointer; }
+.privacy summary:hover { color: var(--ink); }
+.privacy p { margin: 8px 0 0; max-width: 60ch; }
+.privacy a { color: inherit; }
+
+.thanks h2 { font-size: 34px; margin-bottom: 6px; }
+.thanks p { color: var(--muted); margin: 0 0 22px; }
+.thanks a { color: var(--ink); font-weight: 650; }
+.ask.done > :not(.thanks) { display: none; }
+
+@media (max-width: 520px) {
+  .would span { padding: 10px 20px; }
+  .row { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

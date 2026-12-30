@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would you buy one? · Idea Recorder</title>
+  <meta name="description" content="The Idea Recorder is not for sale yet. Tell us whether you would buy one, and what it would be worth to you.">
+  <link rel="stylesheet" href="buy.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="room" aria-hidden="true"></div>
+  <header class="top">
+    <a class="back" href="./" data-back><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Idea Recorder</a>
+  </header>
+
+  <!-- Answers go to the address in data-endpoint (a form service that takes JSON); without one they stay in this browser only. -->
+  <main>
+    <!-- data-endpoint: the address of the form at Forminit, https://forminit.com/f/… It is public by nature, not a secret. -->
+    <form class="ask" id="ask" data-endpoint="https://forminit.com/f/aq6ptjnpwlm" novalidate>
+      <h1>Would you buy this?</h1>
+      <p class="lede">It isn't for sale yet. Your answer decides whether it will be.</p>
+
+      <fieldset class="would">
+        <legend class="visually-hidden">Would you buy this?</legend>
+        <label><input type="radio" name="would" value="yes" checked><span>Yes</span></label>
+        <label><input type="radio" name="would" value="maybe"><span>Maybe</span></label>
+        <label><input type="radio" name="would" value="no"><span>No</span></label>
+      </fieldset>
+
+      <section class="worth" id="worth">
+        <h2><label for="price">How much would it be worth to you?</label></h2>
+        <output class="amount" id="amount" for="price" aria-live="polite">$79</output>
+        <input type="range" id="price" name="price" min="0" max="200" step="1" value="79">
+        <div class="ends" aria-hidden="true"><span>$0</span><span>$200+</span></div>
+      </section>
+
+      <section class="mail">
+        <h2><label for="email">Where should we tell you when it’s ready? <span class="optional">Optional</span></label></h2>
+        <div class="row">
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <button type="submit">Send</button>
+        </div>
+        <!-- A trap for spam programs: people don't see it, and an answer that fills it in is not sent. -->
+        <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input type="text" id="trap" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <p class="fine" id="fine" aria-live="polite">Only to tell you about the Recorder. No newsletter.</p>
+        <details class="privacy">
+          <summary>What happens with my answer?</summary>
+          <p>Your answer, the price and, if you give it, your email address go to Bernd Plontsch through the form service
+            <a href="https://forminit.com/privacy-policy/">Forminit</a>, which stores them in the EU, together with your IP address and
+            the rough location it gives. They are used only to decide whether to
+            make the Recorder and to tell you about it. To have your answer deleted, <a href="https://www.linkedin.com/in/bernd-plontsch-14538b13">write to me</a>.</p>
+        </details>
+      </section>
+
+      <div class="thanks" id="thanks" hidden>
+        <h2>Thank you.</h2>
+        <p id="next"></p>
+        <a href="./" data-back>Back to the Recorder</a>
+      </div>
+    </form>
+  </main>
+  <script src="buy.js"></script>
+</body>
+</html>

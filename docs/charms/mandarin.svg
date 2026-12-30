@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 224" width="720" height="672">
+  <!-- A mandarin in a ring of green plastic. Drawn for this project. The ring: the outline drawn again underneath, fat, with a lighter line on it. -->
+  <defs><linearGradient id="f" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffa53a"/><stop offset="1" stop-color="#f47d10"/></linearGradient></defs>
+  <g fill="#2c5b26" stroke="#2c5b26" stroke-width="29" stroke-linejoin="round"><ellipse cx="120" cy="122" rx="100" ry="86"/><path d="M124,42 Q138,14 170,15 Q200,16 218,30 Q205,58 176,62 Q146,64 124,42Z"/></g>
+  <g fill="#4f8f45" stroke="#4f8f45" stroke-width="26" stroke-linejoin="round"><ellipse cx="120" cy="122" rx="100" ry="86"/><path d="M124,42 Q138,14 170,15 Q200,16 218,30 Q205,58 176,62 Q146,64 124,42Z"/></g>
+  <g fill="#c4efb5" stroke="#c4efb5" stroke-width="17" stroke-linejoin="round" opacity=".5"><ellipse cx="120" cy="122" rx="100" ry="86"/><path d="M124,42 Q138,14 170,15 Q200,16 218,30 Q205,58 176,62 Q146,64 124,42Z"/></g>
+  <g fill="#4f8f45" stroke="#4f8f45" stroke-width="12" stroke-linejoin="round"><ellipse cx="120" cy="122" rx="100" ry="86"/><path d="M124,42 Q138,14 170,15 Q200,16 218,30 Q205,58 176,62 Q146,64 124,42Z"/></g>
+  <g fill="#2c5b26" stroke="#2c5b26" stroke-width="4" stroke-linejoin="round"><ellipse cx="120" cy="122" rx="100" ry="86"/><path d="M124,42 Q138,14 170,15 Q200,16 218,30 Q205,58 176,62 Q146,64 124,42Z"/></g>
+  <g fill="url(#f)"><ellipse cx="120" cy="122" rx="100" ry="86"/></g>
+  <g fill="#e06f0c"><circle cx="58" cy="142" r="3.4"/><circle cx="72" cy="158" r="3.4"/><circle cx="50" cy="160" r="3.4"/><circle cx="88" cy="172" r="3.4"/><circle cx="72" cy="180" r="3.4"/><circle cx="104" cy="186" r="3.4"/><circle cx="172" cy="92" r="3.4"/><circle cx="188" cy="108" r="3.4"/><circle cx="170" cy="118" r="3.4"/><circle cx="196" cy="128" r="3.4"/><circle cx="182" cy="142" r="3.4"/><circle cx="150" cy="186" r="3.4"/><circle cx="168" cy="174" r="3.4"/></g>
+  <path d="M118,58 Q116,46 122,36" fill="none" stroke="#7a5a2a" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#73c95b" stroke="#2f6e27" stroke-width="3"><path d="M124,42 Q138,14 170,15 Q200,16 218,30 Q205,58 176,62 Q146,64 124,42Z"/></g>
+  <path d="M134,43 Q168,44 204,32" fill="none" stroke="#2f6e27" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="62" cy="82" rx="19" ry="7.5" transform="rotate(-40 62 82)" fill="#fff" opacity=".6"/>
+</svg>

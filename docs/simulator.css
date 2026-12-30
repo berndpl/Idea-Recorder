@@ -1,0 +1,117 @@
+/* The simulator page. The Recorder itself is styled in recorder.css. */
+/* Iosevka Charon for the words, and for the title Barlow, as on the Recorder's own screen. Both under the OFL, see fonts/. */
+@font-face { font-family: "Iosevka Charon"; src: url(fonts/IosevkaCharon-Regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Iosevka Charon"; font-weight: 700; src: url(fonts/IosevkaCharon-Bold.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; src: url(fonts/BarlowSemiCondensed-SemiBold.woff2) format("woff2"); font-display: swap; }
+/* The case's colours, set by simulator.js. Registered, so that they can blend from one look to the next. */
+@property --front { syntax: "<color>"; inherits: true; initial-value: #f39a3e; }
+@property --back { syntax: "<color>"; inherits: true; initial-value: #4f9a4a; }
+:root {
+  transition: --front .7s, --back .7s;
+  --ink: #1c1d20;
+  --muted: #45473f;
+  --line: #1c1d2055;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  position: relative; display: grid; grid-template-rows: auto minmax(300px, 1fr) auto; min-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  font: 16px/1.4 "Iosevka Charon", ui-monospace, "SF Mono", monospace;
+  color: var(--ink);
+  --upper: color-mix(in oklab, var(--back) 15%, #e6e5df); --lower: color-mix(in oklab, var(--front) 20%, #e6e5df);
+  background: radial-gradient(90% 80% at 25% 15%, var(--upper), transparent 75%), radial-gradient(70% 50% at 55% 88%, var(--lower), transparent), #e6e5df;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+/* The text and the messages share one place in the middle and have the same size, so that nothing moves when they change.
+   All words in the row stand on one baseline. */
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: 0 16px; }
+.links { justify-self: end; display: flex; align-items: baseline; gap: 8px; }
+.links a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: background .2s; }
+.links svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.links span { align-self: baseline; }                       /* the word, not the icon, stands on the row's baseline */
+.links .build { background: #ffffffa6; }
+.links .build:hover { background: #fff; }
+.links .buy { color: #fff; background: var(--ink); }
+.links .buy:hover { background: #3a3c42; }
+#message { display: grid; align-items: baseline; justify-items: center; text-align: center; }
+#message p { grid-area: 1 / 1; margin: 0; padding: 7px 16px; }
+h1 { margin: 0; font: 600 24px/1 "Barlow Semi Condensed", ui-sans-serif, system-ui, sans-serif; }
+h1 span { margin-left: .2em; font: 16px/1 "Iosevka Charon", ui-monospace, monospace; color: var(--muted); }
+a { color: inherit; text-underline-offset: .2em; }
+
+#stage { position: relative; margin-top: 20px; perspective: 1700px; perspective-origin: 50% 40%; min-width: 0; }
+#model, #shadow { position: absolute; left: 0; top: 0; pointer-events: none; z-index: -1; }
+#grip { position: absolute; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#grip:active { cursor: grabbing; }
+.strap > div { opacity: 0; }
+.strap > div:not(.charm) { display: none; }
+#leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#leaders, .label { transition: opacity .2s; }
+#leaders g { transition: opacity .2s; }
+#leaders path { fill: none; stroke: #1c1d209e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#leaders circle { fill: var(--ink); }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.label { position: absolute; translate: 0 -50%; padding: 8px 12px; border: 0; border-radius: 12px; background: none; text-align: left; white-space: nowrap;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.label:hover { background: #ffffff59; }
+.label.down, .label.nudge { background: #ffffffa6; }
+.label.empty dl { visibility: hidden; }
+.label dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; margin: 0; font-size: clamp(16px, 1.35vw, 19px); }
+.label dt { display: flex; align-items: center; justify-content: flex-end; min-width: 2em; }
+.label .g.hold::before { width: 2em; }
+.label.charging .g.hold::before { background: linear-gradient(currentColor, currentColor) 0 0 / 0 100% no-repeat #1c1d2030; animation: charge var(--hold) linear forwards; }
+@keyframes charge { to { background-size: 100% 100%; } }
+.label dd { margin: 0; }
+.label dd.on { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+#status { border-radius: 16px; background: #fffc; }
+#status:empty { display: none; }
+/* Gone after a few interactions, back while the pointer is on the top of the page (on a phone: after a tap there). */
+#about { color: var(--muted); text-wrap: balance; transition: opacity .3s; }
+#about span { display: inline-block; }                      /* on a phone each sentence has its own line */
+#about.gone { opacity: 0; transition-duration: 1.2s; }
+header:hover #about.gone { opacity: 1; transition-duration: .3s; }
+#message #status:not(:empty) + #about { opacity: 0; transition: none; }
+#status.hint { background: #fffffff2; text-wrap: balance; pointer-events: none; animation: flash 1s ease-out; }
+/* Twice, like a marker pen: the message has just taken the place of the text. */
+@keyframes flash { 0%, 45% { background: color-mix(in oklab, var(--switch) 45%, #fff); } 30%, 100% { background: #fffffff2; } }
+#status b { font-weight: 700; white-space: nowrap; }
+#status b::before { content: ""; display: inline-block; width: .75em; height: .75em; margin-right: .3em; border-radius: 1em; background: var(--key); vertical-align: middle; translate: 0 -.08em; }
+#status .select { --key: var(--select); }
+#status .switch { --key: var(--switch); }
+#status .switch::before { width: .62em; height: 1.1em; }     /* an upright pill, like its key and its sign on the screen */
+
+footer { padding-top: 12px; color: var(--muted); font-size: 16px; text-align: center; text-wrap: balance; }
+footer p { margin: 0; }
+footer a { text-decoration: underline wavy #2f6fed 1.5px; text-underline-offset: 5px; }
+footer span { white-space: nowrap; }
+footer i { margin-inline: .15em; font-style: normal; }
+
+@media (min-width: 701px) { .turned #leaders, .turned .label { opacity: 0; } }
+/* Not wide enough for the title, the text and the link side by side: the text gets its own row. */
+@media (max-width: 1240px) { header { grid-template-columns: 1fr auto; } header { row-gap: 14px; } #message { grid-area: 2 / 1 / 3 / -1; } }
+
+/* Narrow: the labels become two large keys below the Recorder, each with its key's colour. */
+@media (max-width: 700px) {
+  #stage { display: grid; grid-template-columns: 1fr 1fr; align-content: end; gap: 10px; }
+  #leaders { display: none; }
+  .world { top: calc(50% - 50px); }
+  .label { position: relative; translate: none; min-height: 88px; padding: 14px 12px 10px; white-space: normal; background: #ffffff73; border-top: 6px solid var(--key); }
+  .label.empty { opacity: .6; }
+  .label:hover { background: #ffffff73; }
+  .label.down, .label.nudge { background: #fff; }
+  .label dl { font-size: 15px; gap: 4px 8px; }
+  #label-select { --key: var(--select); }
+  #label-switch { --key: var(--switch); }
+  #message { min-height: 62px; }
+  #message p { padding-inline: 10px; font-size: 15px; }
+  footer { font-size: 14px; }
+}
+@media (max-width: 480px) { header { column-gap: 8px; } .links { gap: 6px; } .links a { padding: 9px 12px; font-size: 15px; } .links svg { display: none; } }
+@media (max-width: 372px) { h1 { font-size: 20px; } h1 span { font-size: 14px; } }
+@media (max-width: 339px) { h1 span { display: none; } }
+@media (prefers-reduced-motion: reduce) { :root, .label, #leaders, #leaders g, #about { transition: none; } #status.hint { animation: none; } }
