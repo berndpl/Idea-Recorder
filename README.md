@@ -1,8 +1,7 @@
 # Idea Recorder
 
 **A pocket recorder for spoken ideas, with an e-paper screen and two buttons.**
-
-### [▶ Try the simulator in your browser](https://plontsch.de/Idea-Recorder/simulator.html)
+[Try it in your browser](https://plontsch.de/Idea-Recorder/simulator.html).
 
 <img src="docs/images/device.jpg" width="800" alt="The Recorder in a hand: a small purple case with a red and a yellow button at the side, and the list of notes on its screen">
 
