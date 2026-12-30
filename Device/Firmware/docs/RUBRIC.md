@@ -1,4 +1,4 @@
-# Acceptance rubric: Ideas Recorder firmware
+# Acceptance rubric: Idea Recorder firmware
 
 Frozen before any product code. Written by the rubric author, who has seen no firmware code, no builder plan and no other project.
 

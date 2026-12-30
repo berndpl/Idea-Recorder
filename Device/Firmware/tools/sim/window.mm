@@ -67,7 +67,7 @@ void window::run(const Hooks& h) {
     [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
     NSWindow* w = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 560, 440)
         styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable backing:NSBackingStoreBuffered defer:NO];
-    w.title = @"Ideas Recorder (simulated)";
+    w.title = @"Idea Recorder (simulated)";
     Body* body = [[Body alloc] initWithFrame:NSMakeRect(0, 0, 560, 440)];
     Glass* glass = [[Glass alloc] initWithFrame:NSMakeRect(20, 20, 400, 400)];
     [body addSubview:glass];

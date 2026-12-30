@@ -2,7 +2,7 @@
 
 For noncommercial use, see [LICENSE](../LICENSE).
 
-The Ideas Recorder is a small device for spoken notes. This firmware runs on the **Waveshare ESP32-S3-ePaper-1.54 V2**
+The Idea Recorder is a small device for spoken notes. This firmware runs on the **Waveshare ESP32-S3-ePaper-1.54 V2**
 (ESP32-S3 with 8 MB flash and 8 MB PSRAM, black and white screen, two buttons, microphone, speaker, microSD). The app
 **Ideas** for the Mac collects the notes. Without app, network or account it records, plays, lists and deletes.
 
@@ -85,6 +85,9 @@ A few generated files are kept in Git on purpose:
 | `third_party/` | copied from the sources in its [README](../third_party/README.md) | Host and device compile the same copy, so the tests run the shipped code |
 | `docs/images/` and `Apps/Ideas/AppIcon.png`, at the top of the repository | the simulator and the icon tool; `device.jpg` is a photo; `ideas.png` and `device-view.png` show the app with invented notes | The README shows them |
 | `Device/Case/recorder-case.3mf` and `parts.png` | `Device/Case/build.sh` with OpenSCAD 2026.10.11, laid out in Bambu Studio 02.09.02.65 | Printing the case then needs no OpenSCAD |
+| On the branch `website`: `docs/model/case.bin` | `python3 Showcase/case_model.py` with numpy 2.0.2, from `Device/Case/recorder-case.3mf` | GitHub Pages serves the simulator from Git and builds nothing |
+| On the branch `website`: `docs/fonts/*.woff2` | fonttools 4.60.1 with brotli 1.1.0 (`pyftsubset`), from google/fonts, commit d50d12f1, reduced to the characters the page needs | The same |
+| On the branch `website`: `docs/teaser.jpg` | `node Showcase/teaser.mjs` | Social networks show it with a link to the simulator |
 
 ## 3. Build
 

@@ -1,4 +1,4 @@
-# Ideas Recorder
+# Idea Recorder
 
 **A pocket recorder for spoken ideas, with an e-paper screen and two buttons.**
 

@@ -5,20 +5,34 @@
     tools/public.py website "What is new on the site"
 
 Takes the committed files of one branch, without their history, and adds them as one commit to the repository ../Idea-Recorder,
-beside this project: `main` whole, and from `website` only the finished pages in docs/. Then it scans them and shows what changed.
+beside this project: `main` whole, and from `website` only the finished pages, listed in Showcase/public.txt on that branch. Then it scans them and
+shows what changed.
 That folder always shows `main`, exactly as visitors see it. `website` is only a branch there, put together in a temporary folder.
 
 Why a second repository: a push from here reaches only the private repository, whose history stays private. The public folder may know
 its repository, but a plain "git push" there is refused (push.default is "nothing"): the branch has to be named. Publishing is that
 one command, shown at the end, and it needs the owner's yes each time.
 """
-import os, pathlib, subprocess, sys, tempfile
+import os, pathlib, re, shutil, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
-SITE_README = """# The website of the Ideas Recorder
+SITE_README = """# The website of the Idea Recorder
 
 The finished pages are in `docs/`. The project itself, its credits (`Device/Firmware/NOTICES.md`) and its documents are on the
 branch `main`. The license is in `LICENSE`; `docs/case.js` has its own, named at its top.
+"""
+
+
+# While the landing page is not on the list, the site's address leads to the simulator. A link to it shows the same
+# picture and words as a link to the simulator, as social networks may not follow the redirect.
+FRONT = """<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Idea Recorder</title>
+%s
+<meta http-equiv="refresh" content="0; url=simulator.html">
+<p><a href="simulator.html">Open the simulator</a></p>
+</html>
 """
 
 
@@ -58,12 +72,16 @@ def main():
 def prepare(home, code, folder, branch, message):
     # Only what is committed. The old files go first, so that a removed one does not stay.
     if git("ls-files", cwd=folder): git("rm", "-rq", ".", cwd=folder)
-    paths = ["LICENSE", "docs"] if branch == "website" else []
+    paths = []
+    if branch == "website":
+        lines = git("show", f"{branch}:Showcase/public.txt", cwd=home).decode().splitlines()
+        paths = ["LICENSE", *(l.strip() for l in lines if l.strip() and not l.startswith("#"))]
     archive = git("archive", branch, *paths, cwd=home)
     subprocess.run(["tar", "-x", "-C", str(folder)], input=archive, check=True)
     if branch == "website":
-        for picture in (folder / "docs/images").iterdir(): picture.unlink()          # the README's, not the site's
-        (folder / "docs/images").rmdir()
+        shutil.rmtree(folder / "docs/images", ignore_errors=True)          # the README's, not the site's
+        if not (folder / "docs/index.html").exists(): \
+            (folder / "docs/index.html").write_text(FRONT % "\n".join(re.findall(r'<meta (?:property="og:|name="(?:description|twitter:)).*?>|<link rel="canonical".*?>', (folder / "docs/simulator.html").read_text())))
         (folder / "README.md").write_text(SITE_README)
     git("add", "-A", "-f", cwd=folder)
     if not git("status", "--porcelain", cwd=folder): return print("Nothing new.")

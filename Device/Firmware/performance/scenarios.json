@@ -1,5 +1,5 @@
 {
-  "project": "Ideas Recorder",
+  "project": "Idea Recorder",
   "prepare": "performance/bench/simulator.sh build",
   "defaults": {
     "runs": 1,
