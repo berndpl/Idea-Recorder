@@ -1,0 +1,455 @@
+{
+  "project": "Ideas Recorder",
+  "prepare": "performance/bench/simulator.sh build",
+  "defaults": {
+    "runs": 1,
+    "warmup": 0,
+    "percent": 2,
+    "timeout": 300
+  },
+  "scenarios": [
+    {
+      "id": "sim_slowest_press",
+      "name": "Slowest of all presses with 1000 notes (estimate)",
+      "why": "The longest wait a full card can cause",
+      "command": "performance/bench/simulator.sh",
+      "metric": "slowest",
+      "unit": "ms",
+      "better": "lower",
+      "watch": [
+        "app/**",
+        "services/**",
+        "core/**",
+        "platform/**"
+      ],
+      "absolute": 15
+    },
+    {
+      "id": "sim_average_press",
+      "name": "Average press with 1000 notes (estimate)",
+      "why": "How the Recorder feels in general",
+      "command": "performance/bench/simulator.sh",
+      "metric": "average",
+      "unit": "ms",
+      "better": "lower",
+      "watch": [
+        "app/**",
+        "services/**",
+        "core/**",
+        "platform/**"
+      ],
+      "absolute": 5
+    },
+    {
+      "id": "sim_card_reads",
+      "name": "Data read from the card for all presses, 1000 notes",
+      "why": "Grows first when a screen starts to depend on the number of notes; costs time and battery",
+      "command": "performance/bench/simulator.sh",
+      "metric": "card",
+      "unit": "bytes",
+      "better": "lower",
+      "watch": [
+        "app/**",
+        "services/**",
+        "core/**",
+        "platform/**"
+      ]
+    },
+    {
+      "id": "sim_refreshes",
+      "name": "Screen refreshes for all presses, 1000 notes",
+      "why": "Each costs about 0.6 s and battery",
+      "command": "performance/bench/simulator.sh",
+      "metric": "refreshes",
+      "unit": "refreshes",
+      "better": "lower",
+      "watch": [
+        "app/**",
+        "services/**",
+        "core/**",
+        "platform/**"
+      ],
+      "percent": 1
+    },
+    {
+      "id": "sim_start",
+      "name": "From a restart to Home with 1000 notes (estimate)",
+      "why": "Waiting before the first recording",
+      "command": "performance/bench/simulator.sh",
+      "metric": "start",
+      "unit": "ms",
+      "better": "lower",
+      "watch": [
+        "app/**",
+        "services/**",
+        "core/**",
+        "platform/**"
+      ],
+      "absolute": 30
+    },
+    {
+      "id": "sim_note_list",
+      "name": "First byte of the note list over Wi-Fi, 1000 notes (estimate)",
+      "why": "What the Ideas app waits for at every sync",
+      "command": "performance/bench/simulator.sh",
+      "metric": "list",
+      "unit": "ms",
+      "better": "lower",
+      "watch": [
+        "app/**",
+        "services/**",
+        "core/**",
+        "platform/**"
+      ],
+      "absolute": 10
+    }
+  ],
+  "also": [
+    {
+      "name": "On the real Recorder",
+      "history": "docs/performance.jsonl",
+      "run": "tools/deploy.py verify --real",
+      "needs": "the development image instead of the release image, a card without notes, 40 minutes",
+      "values": {
+        "press.home_focus_newest": {
+          "name": "Home: go to the newest note",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.home_row_next": {
+          "name": "Home: next row",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.home_page_next": {
+          "name": "Home: next page",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.open_settings": {
+          "name": "Open Settings (hold)",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.note_open_visual": {
+          "name": "Open the newest note",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.note_visual_to_text": {
+          "name": "From the drawing to the text",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.note_page_turn": {
+          "name": "Turn a page",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.note_open_actions": {
+          "name": "Open actions",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.actions_next": {
+          "name": "Next action",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.actions_back": {
+          "name": "Close actions",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.note_go_home": {
+          "name": "Back to Home (hold)",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.details_open_reader": {
+          "name": "Open a section of Details",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.settings_row_next": {
+          "name": "Settings: next row",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.settings_open_battery": {
+          "name": "Open Battery",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.settings_open_storage": {
+          "name": "Open Storage",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "press.settings_open_sleep": {
+          "name": "Open Sleep",
+          "unit": "ms",
+          "better": "lower",
+          "percent": 4,
+          "absolute": 30,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "memory_free": {
+          "name": "Free internal memory",
+          "unit": "bytes",
+          "better": "higher",
+          "percent": 0,
+          "absolute": 4096,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "memory_lowest": {
+          "name": "Free internal memory, lowest",
+          "unit": "bytes",
+          "better": "higher",
+          "percent": 0,
+          "absolute": 4096,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "memory_fixed": {
+          "name": "Fixed internal memory, release image",
+          "unit": "bytes",
+          "better": "lower",
+          "percent": 0,
+          "absolute": 1024,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "image": {
+          "name": "Release image",
+          "unit": "bytes",
+          "better": "lower",
+          "percent": 0,
+          "absolute": 32768,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        },
+        "wav_rate": {
+          "name": "Recording over Wi-Fi",
+          "unit": "KiB/s",
+          "better": "higher",
+          "percent": 25,
+          "absolute": 0,
+          "watch": [
+            "app/**",
+            "services/**",
+            "core/**",
+            "platform/**",
+            "boards/waveshare_154/**",
+            "firmware/**",
+            "sdkconfig.defaults"
+          ]
+        }
+      }
+    }
+  ],
+  "declined": [],
+  "reviewed": "25b7bce617"
+}

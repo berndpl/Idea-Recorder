@@ -1,0 +1,4 @@
+# ESP-IDF's own messages can hold network names, so a release image has none (spec 6.6).
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+# A crash report on USB holds registers and stack, which can contain note text or a password.
+CONFIG_ESP_SYSTEM_PANIC_SILENT_REBOOT=y

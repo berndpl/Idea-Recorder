@@ -1,0 +1,100 @@
+# Settings of both images; sdkconfig.dev or sdkconfig.release comes on top. Numbers in brackets: docs/HARDWARE-FACTS.md.
+CONFIG_IDF_TARGET="esp32s3"
+
+# Board (16): 8 MB flash, 8 MB octal memory. DIO always works and is the safe first choice.
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+# A board without this memory must start and say so (AC-BOOT-4).
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+# The test takes long, and on battery a finger holds the power until the program runs (5.1).
+CONFIG_SPIRAM_MEMTEST=n
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_RTC_CLK_SRC_INT_RC=y
+
+# Large blocks go to external memory by themselves; 32 KB of internal memory stay reserved for DMA.
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=1024
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM=y
+
+# Size and speed
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+
+# Same input, same image: no dates and no folder names of the build machine.
+CONFIG_APP_REPRODUCIBLE_BUILD=y
+
+# Start and faults
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=30
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# The main clock is not set up a second time when the program starts. USB runs on it, and switching it off and on hung the USB
+# part of a real board about once in 35 restarts, until the next sleep (2026-12-25). ESP-IDF's help for this setting says to
+# turn it off when the boot loader was built with v5.2 or later; the kit always installs our own, built with v6.1.1.
+CONFIG_ESP_SYSTEM_BBPLL_RECALIB=n
+
+# Interrupts that must run while flash is written: sound and the buttons' time stamps.
+CONFIG_I2S_ISR_IRAM_SAFE=y
+CONFIG_GPIO_CTRL_FUNC_IN_IRAM=y
+
+# Wi-Fi as a client only: no hotspot (R-SET-5), no enterprise login.
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=n
+CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=n
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=6
+# Waiting packets keep their Wi-Fi buffer: more than one window of them.
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=64
+CONFIG_ESP_WIFI_NVS_ENABLED=n
+CONFIG_LWIP_IPV6=n
+CONFIG_LWIP_MAX_SOCKETS=12
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=17280
+# Receiving, for servers far away: a round trip of 0.26 s to a station on another continent was measured (2026-12-26). With
+# ESP-IDF's small values that gave 103 to 220 kbit/s with pauses, for a radio that needs 128.
+# - The window is what may be under way at once: 40 packets of 1440 bytes. All of it lies in external memory.
+CONFIG_LWIP_TCP_WND_DEFAULT=57600
+# - Room for every packet of the window: 40 + 2, the rule in this option's help. Those beyond are thrown away.
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=42
+# - After a lost packet, keep all that follow (0: no limit) and say exactly which one is missing. ESP-IDF chooses 0 by itself
+#   for boards with external memory, but not together with CONFIG_SPIRAM_IGNORE_NOTFOUND; then only 4 are kept.
+CONFIG_LWIP_TCP_OOSEQ_MAX_PBUFS=0
+CONFIG_LWIP_TCP_SACK_OUT=y
+
+# TLS: buffers in external memory, common root certificates, certificate dates checked.
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN=y
+CONFIG_MBEDTLS_HAVE_TIME_DATE=y
+
+# Bluetooth: a peripheral for three phones or computers, Secure Connections only (spec 5.7).
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_EXTERNAL=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=n
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=3
+CONFIG_BT_NIMBLE_MAX_BONDS=8
+CONFIG_BT_NIMBLE_MAX_CCCDS=32
+CONFIG_BT_NIMBLE_SM_LEGACY=n
+CONFIG_BT_NIMBLE_SM_SC=y
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=517
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=5120
+CONFIG_BT_NIMBLE_LOG_LEVEL_NONE=y
+CONFIG_BT_CTRL_BLE_MAX_ACT=5
+
+# Bonjour: we announce one service and look for none.
+CONFIG_MDNS_ENABLE_CONSOLE_CLI=n
+CONFIG_MDNS_MAX_SERVICES=2
+CONFIG_MDNS_PREDEF_NETIF_AP=n

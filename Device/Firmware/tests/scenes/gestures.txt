@@ -1,0 +1,2673 @@
+# Every cell of the gesture table, spec 3.3: 17 states with 8 gestures each. Buttons bounce in the simulator, as real ones do.
+# Asleep, both buttons: the table says no effect. The lower button is the one that wakes, so it wakes, and nothing else happens.
+[home-record--select] setup=D notes=L how=check
+around
+select
+wait 900
+expect recording 1 held 0 place home
+[home-record--select-double] setup=D notes=L how=check
+around
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-record--select-hold] setup=D notes=L how=check
+around
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-record--switch] setup=D notes=L how=check
+around
+switch
+wait 1500
+expect position 0
+[home-record--switch-double] setup=D notes=L how=check
+around
+double switch
+wait 1500
+expect position 26
+[home-record--switch-hold] setup=D notes=L how=check
+around
+switch 700
+wait 1500
+expect place sheet sheet 0
+[home-record--both-short] setup=D notes=L how=check
+around
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[home-record--both-3s] setup=D notes=L how=check
+around
+both 3200
+wait 1500
+expect place connect
+[home-note--select] setup=D notes=L how=check
+around
+times 2 switch
+select
+wait 1500
+expect place note
+[home-note--select-double] setup=D notes=L how=check
+around
+times 2 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-note--select-hold] setup=D notes=L how=check
+around
+times 2 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-note--switch] setup=D notes=L how=check
+around
+times 2 switch
+switch
+wait 1500
+expect position 2
+[home-note--switch-double] setup=D notes=L how=check
+around
+times 2 switch
+double switch
+wait 1500
+expect position 0
+[home-note--switch-hold] setup=D notes=L how=check
+around
+times 2 switch
+switch 700
+wait 1500
+expect place home position -1
+[home-note--both-short] setup=D notes=L how=check
+around
+times 2 switch
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[home-note--both-3s] setup=D notes=L how=check
+around
+times 2 switch
+both 3200
+wait 1500
+expect place connect
+[home-empty--select] setup=D notes=0 how=check
+around
+select
+wait 900
+expect recording 1 held 0 place home
+[home-empty--select-double] setup=D notes=0 how=check
+around
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-empty--select-hold] setup=D notes=0 how=check
+around
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-empty--switch] setup=D notes=0 how=check
+around
+switch
+wait 1500
+expect place home recording 0 shots 0 position 0
+[home-empty--switch-double] setup=D notes=0 how=check
+around
+double switch
+wait 1500
+expect place home recording 0 shots 0 position 0
+[home-empty--switch-hold] setup=D notes=0 how=check
+around
+switch 700
+wait 1500
+expect place sheet
+[home-empty--both-short] setup=D notes=0 how=check
+around
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[home-empty--both-3s] setup=D notes=0 how=check
+around
+both 3200
+wait 1500
+expect place connect
+[explanation--select] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+select
+wait 1500
+expect place home recording 0
+[explanation--select-double] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+double select
+wait 900
+expect recording 1 held 0 place home
+[explanation--select-hold] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[explanation--switch] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+switch
+wait 1500
+expect place home position -1
+[explanation--switch-double] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+double switch
+wait 1500
+expect place home position -1
+[explanation--switch-hold] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+switch 700
+wait 1500
+expect place sheet
+[explanation--both-short] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+both 300
+wait 2500
+expect place explain shots 1 recording 0
+[explanation--both-3s] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+both 3200
+wait 1500
+expect place connect
+[note--select] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+select
+wait 1500
+expect place note page 1
+[note--select-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+double select
+wait 900
+expect recording 1 held 0 place home
+[note--select-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[note--switch] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+switch
+wait 1500
+expect place menu focus 0
+[note--switch-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+double switch
+wait 1500
+expect place menu focus 1
+[note--switch-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+switch 700
+wait 1500
+expect place home position 0
+[note--both-short] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+both 300
+wait 2500
+expect place note shots 1 recording 0
+[note--both-3s] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+both 3200
+wait 1500
+expect place connect
+[note-menu--select] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+select
+wait 1500
+expect place part
+[note-menu--select-double] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[note-menu--select-hold] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[note-menu--switch] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+switch
+wait 1500
+expect place menu focus 3
+[note-menu--switch-double] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+double switch
+wait 1500
+expect place menu focus 1
+[note-menu--switch-hold] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+switch 700
+wait 1500
+expect place home
+[note-menu--both-short] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+both 300
+wait 2500
+expect place menu shots 1 recording 0
+[note-menu--both-3s] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+[menu-part--select] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+select
+wait 1500
+expect place part
+[menu-part--select-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[menu-part--select-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[menu-part--switch] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+switch
+wait 1500
+expect place menu focus 3
+[menu-part--switch-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+double switch
+wait 1500
+expect place menu focus 1
+[menu-part--switch-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+switch 700
+wait 1500
+expect place home
+[menu-part--both-short] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+both 300
+wait 2500
+expect place menu shots 1 recording 0
+[menu-part--both-3s] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+[playback--select] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+select
+wait 1500
+expect place menu recording 0
+[playback--select-double] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+double select
+wait 1500
+expect place menu recording 0
+[playback--select-hold] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+select 900
+wait 900
+expect place menu recording 0
+[playback--switch] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+before
+switch
+wait 1500
+expect place playing recording 0 shots 0
+nothing but sound
+[playback--switch-double] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+before
+double switch
+wait 1500
+expect place playing recording 0 shots 0
+nothing but sound
+[playback--switch-hold] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+before
+switch 700
+wait 1500
+expect place playing recording 0 shots 0
+nothing but sound
+[playback--both-short] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+before
+both 300
+wait 1500
+expect place playing recording 0 shots 0
+nothing but sound
+[playback--both-3s] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+before
+both 3200
+wait 1500
+expect place playing recording 0 shots 0
+nothing but sound
+[undo--select] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+select
+wait 1500
+expect undo 0 notes 26 recording 0 place home
+[undo--select-double] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+double select
+wait 1500
+expect undo 0 notes 26 recording 0 place home
+[undo--select-hold] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+select 900
+wait 900
+expect undo 0 notes 26 recording 0 place home
+[undo--switch] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+switch
+wait 1500
+expect undo 0 notes 25
+[undo--switch-double] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+double switch
+wait 1500
+expect undo 0 notes 25
+[undo--switch-hold] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+before
+switch 700
+expect undo 1 place home
+nothing
+[undo--both-short] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[undo--both-3s] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+both 3200
+wait 1500
+expect place connect
+[settings--select] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+select
+wait 1500
+expect place sheet sheet 2
+[settings--select-double] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[settings--select-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[settings--switch] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+switch
+wait 1500
+expect focus 3
+[settings--switch-double] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+double switch
+wait 1500
+expect focus 1
+[settings--switch-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+switch 700
+wait 1500
+expect place home
+[settings--both-short] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+both 300
+wait 2500
+expect place sheet shots 1 recording 0
+[settings--both-3s] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+[delete-all--select] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+select
+wait 1500
+expect place sheet notes 26
+[delete-all--select-double] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+double select
+wait 900
+expect recording 1 held 0 place home
+[delete-all--select-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[delete-all--switch] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+switch
+wait 1500
+expect place deleteall focus 0
+[delete-all--switch-double] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+double switch
+wait 1500
+expect place deleteall focus 0
+[delete-all--switch-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+switch 700
+wait 1500
+expect place home notes 26
+[delete-all--both-short] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+both 300
+wait 2500
+expect place deleteall shots 1 recording 0
+[delete-all--both-3s] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+both 3200
+wait 1500
+expect place connect
+[recording-held--select] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+up select
+wait 2500
+expect recording 0 notes 27
+[recording-held--select-double] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+wait 300
+expect recording 1 held 1
+[recording-held--select-hold] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+wait 5000
+expect recording 1 held 1
+[recording-held--switch] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+switch
+wait 1500
+expect recording 1 moment 1
+[recording-held--switch-double] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+switch
+wait 250
+switch
+wait 500
+expect recording 1 moment 2
+[recording-held--switch-hold] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+switch 700
+wait 1500
+expect recording 1 moment 1
+[recording-held--both-short] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+down switch
+wait 300
+up switch
+wait 900
+expect shots 0 recording 1 held 1
+[recording-held--both-3s] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+down switch
+wait 3300
+expect place home recording 1 shots 0
+[recording-hands-free--select] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+select
+wait 2500
+expect recording 0 notes 27 place home
+[recording-hands-free--select-double] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+double select
+wait 2500
+expect recording 0 notes 27 place home
+[recording-hands-free--select-hold] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+select 900
+wait 2500
+expect recording 0 notes 27 place home
+[recording-hands-free--switch] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+switch
+wait 2500
+expect recording 1 moment 1 notes 26 place home shots 0
+[recording-hands-free--switch-double] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+double switch
+wait 2500
+expect recording 1 moment 1 notes 26 place home shots 0
+[recording-hands-free--switch-hold] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+switch 700
+wait 2500
+expect recording 1 moment 1 notes 26 place home shots 0
+[recording-hands-free--both-short] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+both 300
+wait 2500
+expect recording 0 notes 27 place home shots 0
+[recording-hands-free--both-3s] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+both 3200
+wait 2500
+expect recording 0 notes 27 place home shots 0
+[radio--select] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+select
+wait 1500
+expect place sheet recording 0
+[radio--select-double] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+double select
+wait 1500
+expect place sheet recording 0
+[radio--select-hold] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+down select
+wait 900
+expect place radio recording 0
+up select
+wait 700
+expect place sheet recording 0
+[radio--switch] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+switch
+wait 1500
+expect place radio volume 100
+[radio--switch-double] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+double switch
+wait 1500
+expect place radio station 2 volume 80
+[radio--switch-hold] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+switch 700
+wait 1500
+expect place radio volume 100
+[radio--both-short] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+both 300
+wait 2500
+expect place radio shots 1 recording 0
+[radio--both-3s] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+both 3200
+wait 1500
+expect place radio recording 0 shots 0
+expect volume 80 station 1
+[connect--select] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+select
+wait 1500
+expect place sheet recording 0
+[connect--select-double] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+double select
+wait 1500
+expect place sheet recording 0
+[connect--select-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+select 900
+wait 900
+expect recording 0 place sheet
+[connect--switch] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+before
+switch
+wait 1500
+expect place connect recording 0 shots 0
+nothing
+[connect--switch-double] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+before
+double switch
+wait 1500
+expect place connect recording 0 shots 0
+nothing
+[connect--switch-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+switch 700
+wait 1500
+expect place sheet
+[connect--both-short] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+both 300
+wait 2500
+expect place connect shots 1 recording 0
+[connect--both-3s] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+both 3200
+wait 1500
+expect place sheet
+[insert-card--select] setup=D notes=0 how=check
+card out
+on
+before
+select
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[insert-card--select-double] setup=D notes=0 how=check
+card out
+on
+before
+double select
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[insert-card--select-hold] setup=D notes=0 how=check
+card out
+on
+before
+select 900
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[insert-card--switch] setup=D notes=0 how=check
+card out
+on
+before
+switch
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[insert-card--switch-double] setup=D notes=0 how=check
+card out
+on
+before
+double switch
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[insert-card--switch-hold] setup=D notes=0 how=check
+card out
+on
+before
+switch 700
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[insert-card--both-short] setup=D notes=0 how=check
+card out
+on
+before
+both 300
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[insert-card--both-3s] setup=D notes=0 how=check
+card out
+on
+before
+both 3200
+wait 1500
+expect place nocard recording 0 shots 0
+nothing
+[asleep--select] setup=D notes=L how=check
+around
+asleep
+before
+select
+wait 3000
+expect awake 0
+nothing
+[asleep--select-double] setup=D notes=L how=check
+around
+asleep
+before
+double select
+wait 3000
+expect awake 0
+nothing
+[asleep--select-hold] setup=D notes=L how=check
+around
+asleep
+before
+select 900
+wait 3000
+expect awake 0
+nothing
+[asleep--switch] setup=D notes=L how=check
+around
+asleep
+switch
+wait 3500
+expect awake 1 place home position -1 recording 0
+[asleep--switch-double] setup=D notes=L how=check
+around
+asleep
+double switch
+wait 3500
+expect awake 1 place home position -1 recording 0
+[asleep--switch-hold] setup=D notes=L how=check
+around
+asleep
+switch 700
+wait 3500
+expect awake 1 place home position -1 recording 0
+[asleep--both-short] setup=D notes=L how=check
+around
+asleep
+both 300
+wait 3500
+expect awake 1 place home position -1 recording 0
+[asleep--both-3s] setup=D notes=L how=check
+around
+asleep
+both 3200
+wait 3500
+expect awake 1 place home position -1 recording 0
+
+# The variants of each row (rubric 4.2).
+[home-record-old-problem--select] setup=D notes=L how=check
+around problem wrong
+expect problem 1
+select
+wait 900
+expect recording 0 place explain
+select
+wait 900
+expect place home position -1
+select
+wait 900
+expect recording 1 held 0 place home
+[home-record-old-problem--select-double] setup=D notes=L how=check
+around problem wrong
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-record-old-problem--select-hold] setup=D notes=L how=check
+around problem wrong
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-record-old-problem--switch] setup=D notes=L how=check
+around problem wrong
+switch
+wait 1500
+expect position 0
+[home-record-old-problem--switch-double] setup=D notes=L how=check
+around problem wrong
+double switch
+wait 1500
+expect position 26
+[home-record-old-problem--switch-hold] setup=D notes=L how=check
+around problem wrong
+switch 1000
+wait 1500
+expect place sheet
+[home-record-old-problem--both-short] setup=D notes=L how=check
+around problem wrong
+both 500
+wait 2500
+expect place home shots 1 recording 0
+[home-record-old-problem--both-3s] setup=D notes=L how=check
+around problem wrong
+both 3200
+wait 1500
+expect place connect
+[home-record-new-problem--select] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 1500
+expect place explain recording 0
+[home-record-new-problem--select-double] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-record-new-problem--select-hold] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-record-new-problem--switch] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+switch
+wait 1500
+expect position 0
+[home-record-new-problem--switch-double] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+double switch
+wait 1500
+expect position 26
+[home-record-new-problem--switch-hold] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+switch 1000
+wait 1500
+expect place sheet
+[home-record-new-problem--both-short] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+both 500
+wait 2500
+expect place home shots 1 recording 0
+[home-record-new-problem--both-3s] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+both 3200
+wait 1500
+expect place connect
+[home-note-first--select] setup=D notes=L how=check
+around
+times 1 switch
+select
+wait 1500
+expect place note
+[home-note-first--select-double] setup=D notes=L how=check
+around
+times 1 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-note-first--select-hold] setup=D notes=L how=check
+around
+times 1 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-note-first--switch] setup=D notes=L how=check
+around
+times 1 switch
+switch
+wait 1500
+expect position 1
+[home-note-first--switch-double] setup=D notes=L how=check
+around
+times 1 switch
+double switch
+wait 1500
+expect position -1
+[home-note-first--switch-hold] setup=D notes=L how=check
+around
+times 1 switch
+switch 1000
+wait 1500
+expect place home position -1
+[home-note-first--both-short] setup=D notes=L how=check
+around
+times 1 switch
+both 500
+wait 2500
+expect place home shots 1 recording 0
+[home-note-first--both-3s] setup=D notes=L how=check
+around
+times 1 switch
+both 3200
+wait 1500
+expect place connect
+[home-note-third--select] setup=D notes=L how=check
+around
+times 3 switch
+select
+wait 1500
+expect place menu
+[home-note-third--select-double] setup=D notes=L how=check
+around
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-note-third--select-hold] setup=D notes=L how=check
+around
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-note-third--switch] setup=D notes=L how=check
+around
+times 3 switch
+switch
+wait 1500
+expect position 3
+[home-note-third--switch-double] setup=D notes=L how=check
+around
+times 3 switch
+double switch
+wait 1500
+expect position 1
+[home-note-third--switch-hold] setup=D notes=L how=check
+around
+times 3 switch
+switch 1000
+wait 1500
+expect place home position -1
+[home-note-third--both-short] setup=D notes=L how=check
+around
+times 3 switch
+both 500
+wait 2500
+expect place home shots 1 recording 0
+[home-note-third--both-3s] setup=D notes=L how=check
+around
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+[home-note-last--select] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+select
+wait 1500
+expect recording 0 position 25
+[home-note-last--select-double] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-note-last--select-hold] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-note-last--switch] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+switch
+wait 1500
+expect position 26
+[home-note-last--switch-double] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+double switch
+wait 1500
+expect position 24
+[home-note-last--switch-hold] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+switch 1000
+wait 1500
+expect place sheet sheet 0
+[home-note-last--both-short] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+both 500
+wait 2500
+expect place home shots 1 recording 0
+[home-note-last--both-3s] setup=D notes=L how=check
+around
+double switch
+wait 700
+double switch
+wait 700
+expect position 25
+both 3200
+wait 1500
+expect place connect
+[home-empty-connected--select] setup=D notes=0 how=check
+around wifi phone
+select
+wait 900
+expect recording 1 held 0 place home
+[home-empty-connected--select-double] setup=D notes=0 how=check
+around wifi phone
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-empty-connected--select-hold] setup=D notes=0 how=check
+around wifi phone
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-empty-connected--switch] setup=D notes=0 how=check
+around wifi phone
+switch
+wait 1500
+expect position 0
+[home-empty-connected--switch-double] setup=D notes=0 how=check
+around wifi phone
+double switch
+wait 1500
+expect position 0
+[home-empty-connected--switch-hold] setup=D notes=0 how=check
+around wifi phone
+switch 1000
+wait 1500
+expect place sheet
+[home-empty-connected--both-short] setup=D notes=0 how=check
+around wifi phone
+both 500
+wait 2500
+expect place home shots 1 recording 0
+[home-empty-connected--both-3s] setup=D notes=0 how=check
+around wifi phone
+both 3200
+wait 1500
+expect place connect
+[note-last-page--select] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+select
+wait 1500
+expect place home
+[note-last-page--select-double] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+double select
+wait 900
+expect recording 1 held 0 place home
+[note-last-page--select-hold] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[note-last-page--switch] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+switch
+wait 1500
+expect place menu
+[note-last-page--switch-double] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+double switch
+wait 1500
+expect place menu
+[note-last-page--switch-hold] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+switch 1000
+wait 1500
+expect place home
+[note-last-page--both-short] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+both 500
+wait 2500
+expect place note shots 1 recording 0
+[note-last-page--both-3s] setup=D notes=L how=check
+around
+times 1 switch
+lastpage
+both 3200
+wait 1500
+expect place connect
+[menu-back--select] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+select
+wait 1500
+expect place note
+[menu-back--select-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+double select
+wait 900
+expect recording 1 held 0 place home
+[menu-back--select-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[menu-back--switch] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+switch
+wait 1500
+expect focus 1
+[menu-back--switch-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+double switch
+wait 1500
+expect focus 9
+[menu-back--switch-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+switch 1000
+wait 1500
+expect place home
+[menu-back--both-short] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+both 500
+wait 2500
+expect place menu shots 1 recording 0
+[menu-back--both-3s] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu focus 0
+both 3200
+wait 1500
+expect place connect
+[menu-delete--select] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+select
+wait 1500
+expect place home undo 1
+[menu-delete--select-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+double select
+wait 1500
+expect place home undo 0 recording 0 notes 26
+[menu-delete--select-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[menu-delete--switch] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+switch
+wait 1500
+expect focus 0
+[menu-delete--switch-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+double switch
+wait 1500
+expect focus 8
+[menu-delete--switch-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+switch 1000
+wait 1500
+expect place home
+[menu-delete--both-short] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+both 500
+wait 2500
+expect place menu shots 1 recording 0
+[menu-delete--both-3s] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+expect place menu
+double switch
+expect focus 9
+both 3200
+wait 1500
+expect place connect
+[delete-all-row--select-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+expect place deleteall focus 0
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[delete-all-row--switch] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+expect place deleteall focus 0
+switch
+wait 1500
+expect focus -1 notes 26
+[delete-all-row--switch-double] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+expect place deleteall focus 0
+double switch
+wait 1500
+expect place deleteall notes 26
+[delete-all-row--switch-hold] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+expect place deleteall focus 0
+switch 1000
+wait 1500
+expect place home notes 26
+[delete-all-row--both-short] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+expect place deleteall focus 0
+both 500
+wait 2500
+expect place deleteall shots 1 recording 0
+[delete-all-row--both-3s] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+expect place deleteall focus 0
+both 3200
+wait 1500
+expect place connect
+[undo-late--select] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+double switch
+select
+until undo 1 1500
+wait 1200
+select
+wait 1500
+expect undo 0 notes 26 place home
+[undo-late--select-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+double switch
+select
+until undo 1 1500
+wait 1200
+double select
+wait 1500
+expect undo 0 notes 26 place home recording 0
+[undo-late--select-hold] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+double switch
+select
+until undo 1 1500
+wait 1200
+select 900
+wait 1500
+expect undo 0 notes 26 recording 0
+[undo-late--switch] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+double switch
+select
+until undo 1 1500
+wait 1200
+switch
+wait 1500
+expect undo 0 notes 25
+[undo-late--switch-double] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+double switch
+select
+until undo 1 1500
+wait 1200
+double switch
+wait 1500
+expect undo 0 notes 25
+[held-early--switch] setup=D notes=L how=check
+around
+down select
+wait 420
+expect recording 1
+switch
+wait 1500
+expect recording 1 held 1
+[held-early--both-3s] setup=D notes=L how=check
+around
+down select
+wait 420
+expect recording 1
+wait 100
+expect recording 1 held 1
+[hands-free-early--select] setup=D notes=L how=check
+around
+select
+wait 100
+select
+wait 1500
+expect recording 1 held 0
+[hands-free-early--switch] setup=D notes=L how=check
+around
+select
+wait 100
+switch
+wait 1500
+expect recording 1 held 0
+[hands-free-early--both-short] setup=D notes=L how=check
+around
+select
+wait 100
+both 500
+wait 200
+expect recording 1 held 0 shots 0
+[connect-joining--select] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+select
+wait 1500
+expect place home recording 0
+[connect-joining--select-hold] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+select 900
+wait 1500
+expect place home recording 0
+[connect-joining--switch] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+switch
+wait 1500
+expect place connect
+[connect-joining--switch-hold] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+switch 1000
+wait 1500
+expect place home
+[connect-joining--both-short] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+both 500
+wait 2500
+expect place connect shots 1 recording 0
+[connect-joining--both-3s] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+both 3200
+wait 1500
+expect place home
+
+# The physical buttons in the other two orientations, for the rows Home, Note, Menu and Settings.
+[home-record--select-landscape] setup=D notes=L how=check
+set orientation 1
+around
+select
+wait 900
+expect recording 1 held 0 place home
+[home-record--select-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-record--select-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-record--switch-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch
+wait 1500
+expect position 0
+[home-record--switch-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+double switch
+wait 1500
+expect position 26
+[home-record--switch-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 1500
+expect place sheet sheet 0
+[home-record--both-short-landscape] setup=D notes=L how=check
+set orientation 1
+around
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[home-record--both-3s-landscape] setup=D notes=L how=check
+set orientation 1
+around
+both 3200
+wait 1500
+expect place connect
+[home-note--select-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+select
+wait 1500
+expect place note
+[home-note--select-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-note--select-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-note--switch-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+switch
+wait 1500
+expect position 2
+[home-note--switch-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+double switch
+wait 1500
+expect position 0
+[home-note--switch-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+switch 700
+wait 1500
+expect place home position -1
+[home-note--both-short-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[home-note--both-3s-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+both 3200
+wait 1500
+expect place connect
+[note--select-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+select
+wait 1500
+expect place note page 1
+[note--select-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+double select
+wait 900
+expect recording 1 held 0 place home
+[note--select-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[note--switch-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+switch
+wait 1500
+expect place menu focus 0
+[note--switch-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+double switch
+wait 1500
+expect place menu focus 1
+[note--switch-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+switch 700
+wait 1500
+expect place home position 0
+[note--both-short-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+both 300
+wait 2500
+expect place note shots 1 recording 0
+[note--both-3s-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 1 switch
+times 1 select
+both 3200
+wait 1500
+expect place connect
+[note-menu--select-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+select
+wait 1500
+expect place part
+[note-menu--select-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[note-menu--select-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[note-menu--switch-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+switch
+wait 1500
+expect place menu focus 3
+[note-menu--switch-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+double switch
+wait 1500
+expect place menu focus 1
+[note-menu--switch-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+switch 700
+wait 1500
+expect place home
+[note-menu--both-short-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+both 300
+wait 2500
+expect place menu shots 1 recording 0
+[note-menu--both-3s-landscape] setup=D notes=L how=check
+set orientation 1
+around
+times 2 switch
+times 1 select
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+[settings--select-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+select
+wait 1500
+expect place sheet sheet 2
+[settings--select-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[settings--select-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[settings--switch-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+switch
+wait 1500
+expect focus 3
+[settings--switch-double-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+double switch
+wait 1500
+expect focus 1
+[settings--switch-hold-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+switch 700
+wait 1500
+expect place home
+[settings--both-short-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+both 300
+wait 2500
+expect place sheet shots 1 recording 0
+[settings--both-3s-landscape] setup=D notes=L how=check
+set orientation 1
+around
+switch 700
+wait 700
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+[home-record--select-down] setup=D notes=L how=check
+set orientation 2
+around
+select
+wait 900
+expect recording 1 held 0 place home
+[home-record--select-double-down] setup=D notes=L how=check
+set orientation 2
+around
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-record--select-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-record--switch-down] setup=D notes=L how=check
+set orientation 2
+around
+switch
+wait 1500
+expect position 0
+[home-record--switch-double-down] setup=D notes=L how=check
+set orientation 2
+around
+double switch
+wait 1500
+expect position 26
+[home-record--switch-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 1500
+expect place sheet sheet 0
+[home-record--both-short-down] setup=D notes=L how=check
+set orientation 2
+around
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[home-record--both-3s-down] setup=D notes=L how=check
+set orientation 2
+around
+both 3200
+wait 1500
+expect place connect
+[home-note--select-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+select
+wait 1500
+expect place note
+[home-note--select-double-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[home-note--select-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[home-note--switch-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+switch
+wait 1500
+expect position 2
+[home-note--switch-double-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+double switch
+wait 1500
+expect position 0
+[home-note--switch-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+switch 700
+wait 1500
+expect place home position -1
+[home-note--both-short-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+both 300
+wait 2500
+expect place home shots 1 recording 0
+[home-note--both-3s-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+both 3200
+wait 1500
+expect place connect
+[note--select-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+select
+wait 1500
+expect place note page 1
+[note--select-double-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+double select
+wait 900
+expect recording 1 held 0 place home
+[note--select-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[note--switch-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+switch
+wait 1500
+expect place menu focus 0
+[note--switch-double-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+double switch
+wait 1500
+expect place menu focus 1
+[note--switch-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+switch 700
+wait 1500
+expect place home position 0
+[note--both-short-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+both 300
+wait 2500
+expect place note shots 1 recording 0
+[note--both-3s-down] setup=D notes=L how=check
+set orientation 2
+around
+times 1 switch
+times 1 select
+both 3200
+wait 1500
+expect place connect
+[note-menu--select-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+select
+wait 1500
+expect place part
+[note-menu--select-double-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[note-menu--select-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[note-menu--switch-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+switch
+wait 1500
+expect place menu focus 3
+[note-menu--switch-double-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+double switch
+wait 1500
+expect place menu focus 1
+[note-menu--switch-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+switch 700
+wait 1500
+expect place home
+[note-menu--both-short-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+both 300
+wait 2500
+expect place menu shots 1 recording 0
+[note-menu--both-3s-down] setup=D notes=L how=check
+set orientation 2
+around
+times 2 switch
+times 1 select
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+[settings--select-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+select
+wait 1500
+expect place sheet sheet 2
+[settings--select-double-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+double select
+wait 900
+expect recording 1 held 0 place home
+[settings--select-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+down select
+wait 900
+expect recording 1 held 1
+up select
+wait 3000
+expect recording 0 place home
+[settings--switch-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+switch
+wait 1500
+expect focus 3
+[settings--switch-double-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+double switch
+wait 1500
+expect focus 1
+[settings--switch-hold-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+switch 700
+wait 1500
+expect place home
+[settings--both-short-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+both 300
+wait 2500
+expect place sheet shots 1 recording 0
+[settings--both-3s-down] setup=D notes=L how=check
+set orientation 2
+around
+switch 700
+wait 700
+times 3 switch
+both 3200
+wait 1500
+expect place connect
+# REQ-BTN-9: a button pressed too early must be let go before the other one counts (first validator)
+[btn9-early-switch-stays-down] setup=D notes=L how=check
+around
+select
+wait 100
+down switch
+wait 700
+expect recording 1
+select
+wait 300
+expect recording 1
+up switch
+wait 100
+select
+wait 1500
+expect recording 0

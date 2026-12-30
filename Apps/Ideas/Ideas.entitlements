@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Mac only, all read-only, so the sandbox stays on. Note routing reads the
+	     recent sessions of Copilot, Claude and Codex; projects are read only in
+	     folders the user picked, remembered as app-scoped bookmarks. -->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+	<array>
+		<string>/.copilot/session-state/</string>
+		<string>/.claude/projects/</string>
+		<string>/.codex/sessions/</string>
+	</array>
+	<!-- Mac only: asks a Recorder on the USB cable to open Connect (WiredRecorder.swift). -->
+	<key>com.apple.security.device.serial</key>
+	<true/>
+	<!-- Note routing starts and brings forward agent sessions in Terminal. -->
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
+	<key>com.apple.security.temporary-exception.apple-events</key>
+	<array>
+		<string>com.apple.Terminal</string>
+	</array>
+</dict>
+</plist>

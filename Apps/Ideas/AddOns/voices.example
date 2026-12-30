@@ -1,0 +1,20 @@
+#!/bin/bash
+# Example voice add-on for Ideas, using macOS's own `say`. Replace the two
+# commands with your speech program's. The contract is in README.md.
+set -euo pipefail
+case "${1:-}" in
+list)
+    echo '[{"id":"Samantha","name":"Samantha (example)","languages":["en"]},
+           {"id":"Anna","name":"Anna (example)","languages":["de"]}]'
+    ;;
+speak) # voice, language; the text arrives on standard input
+    folder="$(mktemp -d)"
+    trap 'rm -rf "$folder"' EXIT
+    say -v "$2" -f - --data-format=LEI16@22050 -o "$folder/audio.wav"
+    cat "$folder/audio.wav"
+    ;;
+*)
+    echo "Use: voices list | voices speak ID LANGUAGE" >&2
+    exit 2
+    ;;
+esac

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Says when website is behind main. Only for a change of branch ($3 is 1), not for single files.
+[ "$3" = 1 ] || exit 0
+exec "$(git rev-parse --show-toplevel)/.githooks/follow-main"

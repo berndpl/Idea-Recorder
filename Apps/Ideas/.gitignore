@@ -1,0 +1,8 @@
+# What the icon tool exports from AppIcon.geometricon. The app is built with the copy in Ideas/AppIcon.icon.
+/AppIcon.icon/
+.build-local/
+.build-ios/
+dist/
+xcuserdata/
+.DS_Store
+*.xcuserstate

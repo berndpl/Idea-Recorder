@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Ideas</string>
+	<key>CFBundleName</key>
+	<string>Ideas</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Ideas connects to your Recorder on your local Wi-Fi to import notes and audio.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ideas._tcp</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Ideas adds the tasks and groceries from your notes to Reminders when you ask it to.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Ideas uses Bluetooth to show when your Recorder is awake nearby, and to bring in its notes when you share no Wi-Fi.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Ideas opens Terminal to start or continue an AI session with a note.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Ideas transcribes notes on this device when the Recorder couldn't.</string>
+</dict>
+</plist>

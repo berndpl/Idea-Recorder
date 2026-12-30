@@ -1,0 +1,825 @@
+# The screen checkpoints of docs/RUBRIC.md 5.3 and the messages of 5.4, each caused for real by presses, servers or faults.
+# setup=all stands for the defaults, Left, Right, Large, German, and Left + Large + German together.
+[scr1-empty] setup=all notes=0
+around
+[scr1-first-start] setup=D notes=0
+on
+[scr2-first] setup=all notes=L
+around
+times 1 switch
+[scr2-next-page] setup=all notes=L
+around
+times 4 switch
+[scr3-oldest] setup=all notes=L
+around
+double switch
+[scr3-hint-one-note] setup=all notes=1
+around
+double switch
+[scr4-hero] setup=all notes=L
+set home 1
+around
+[scr4-hero-focused] setup=all notes=L
+set home 1
+around
+switch
+[scr5-started] setup=all notes=L
+around
+select
+wait 3500
+freeze
+[scr5-moment] setup=all notes=L
+around
+down select
+wait 8000
+switch
+wait 6000
+switch
+wait 1500
+freeze
+[scr5-one-minute] setup=all notes=L
+around
+select
+wait 64000
+freeze
+[scr6-saved] setup=all notes=L
+around
+select
+wait 9000
+select
+wait 1800
+freeze
+[scr6-no-audio] setup=D notes=L
+around
+sound silence
+select
+wait 9000
+select
+wait 1800
+freeze
+[scr7-picture] setup=all notes=L
+around
+times 1 switch
+select
+[scr7-page-1] setup=all notes=L
+around
+times 1 switch
+times 2 select
+[scr7-page-last] setup=all notes=L
+around
+times 1 switch
+lastpage
+[scr8-menu] setup=all notes=L
+around
+times 1 switch
+times 1 select
+switch
+[scr8-playing] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 2 switch
+select
+wait 3000
+freeze
+[scr8-transcribe] setup=all notes=L
+around yes key
+times 11 switch
+times 1 select
+times 2 switch
+[scr9-details] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 3 switch
+select
+[scr9-nothing] setup=all notes=L
+around
+times 3 switch
+times 1 select
+times 2 switch
+select
+[scr9-insights] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 4 switch
+select
+[scr9-one-page] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 5 switch
+select
+[scr10-undo] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+freeze
+[scr11-settings] setup=all notes=L
+around
+switch 700
+wait 700
+[scr11-settings-last] setup=all notes=L
+around
+switch 700
+wait 700
+times 11 switch
+[scr11-text] setup=all notes=L
+around
+switch 700
+wait 700
+times 2 switch
+select
+settle
+switch
+[scr11-layout] setup=all notes=L
+around
+switch 700
+wait 700
+times 3 switch
+select
+settle
+switch
+[scr11-sound] setup=all notes=L
+around
+switch 700
+wait 700
+times 5 switch
+select
+settle
+switch
+[scr11-sleep] setup=all notes=L
+around
+switch 700
+wait 700
+times 8 switch
+select
+settle
+switch
+[scr11-privacy] setup=all notes=L
+around
+switch 700
+wait 700
+times 10 switch
+select
+settle
+switch
+[scr11-delete-all] setup=all notes=L
+around
+switch 700
+wait 700
+times 11 switch
+select
+[scr11-online-question] setup=all notes=L
+around key wifi
+until place 11
+[scr11-reset] setup=all notes=L
+around
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+select
+[scr11-reset-card] setup=all notes=L
+around
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+select
+[scr12-battery-charge] setup=D notes=L
+around
+switch 700
+wait 700
+times 6 switch
+select
+[scr12-battery-day] setup=D notes=L
+around
+switch 700
+wait 700
+times 6 switch
+select
+settle
+switch
+[scr12-battery-week] setup=D notes=L
+around
+switch 700
+wait 700
+times 6 switch
+select
+settle
+times 2 switch
+[scr12-battery-no-history] setup=D notes=0
+around
+switch 700
+wait 700
+times 6 switch
+select
+[scr12-battery-no-clock] setup=D notes=0
+clock lost
+around
+switch 700
+wait 700
+times 6 switch
+select
+[scr13-storage] setup=D notes=L
+around
+switch 700
+wait 700
+times 7 switch
+select
+[scr13-card] setup=D notes=L
+around
+switch 700
+wait 700
+times 7 switch
+select
+settle
+switch
+[scr13-storage-largest] setup=LLG notes=L
+around
+switch 700
+wait 700
+times 7 switch
+select
+[scr14-waiting] setup=all notes=L
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+[scr14-paired] setup=all notes=L
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+phone pair
+[scr14-joining] setup=all notes=L
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+air Harbour invented-password silent
+phone pair
+phone send Harbour invented-password
+wait 2500
+freeze
+[scr14-connected] setup=all notes=L
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+air Harbour invented-password
+phone pair
+phone send Harbour invented-password
+until wifi 1
+wait 3000
+[scr14-refused] setup=all notes=L
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+air Harbour invented-password
+phone pair
+phone send Harbour another-password
+wait 20000
+[scr14-not-found] setup=D notes=L
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+phone pair
+phone send Elsewhere invented-password
+wait 30000
+[scr14-no-answer] setup=D notes=L
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+air Harbour invented-password silent
+phone pair
+phone send Harbour invented-password
+wait 40000
+[scr15-wifi-refused] setup=all notes=L
+around wrong yes key
+until problem 1
+settle
+freeze
+[scr15-wifi-refused-help] setup=all notes=L
+around wrong yes key
+until problem 1
+wait 600
+select
+expect place 1
+[scr15-wifi-no-answer] setup=all notes=L
+around silent yes key
+until problem 1
+settle
+freeze
+[scr15-wifi-no-answer-help] setup=all notes=L
+around silent yes key
+until problem 1
+settle
+select
+expect place 1
+[scr15-wifi-not-known] setup=all notes=L
+around far yes key
+until problem 1
+wait 1500
+freeze
+[scr15-wifi-not-known-help] setup=all notes=L
+around far yes key
+until problem 1
+wait 600
+select
+expect place 1
+[scr15-online-401] setup=all notes=L
+online 401
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-online-401-help] setup=all notes=L
+online 401
+around wifi yes key
+until problem 1 200000
+settle
+select
+expect place 1
+[scr15-online-429-load] setup=all notes=L
+online 429-load
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-online-429-load-help] setup=all notes=L
+online 429-load
+around wifi yes key
+until problem 1 200000
+settle
+select
+expect place 1
+[scr15-online-429-credit] setup=all notes=L
+online 429-credit
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-online-429-credit-help] setup=all notes=L
+online 429-credit
+around wifi yes key
+until problem 1 200000
+settle
+select
+expect place 1
+[scr15-online-500] setup=all notes=L
+online 500
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-online-500-help] setup=all notes=L
+online 500
+around wifi yes key
+until problem 1 200000
+settle
+select
+expect place 1
+[scr15-online-cut-reply] setup=all notes=L
+online cut-reply
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-online-cut-reply-help] setup=all notes=L
+online cut-reply
+around wifi yes key
+until problem 1 200000
+settle
+select
+expect place 1
+[scr15-online-model-gone] setup=all notes=L
+online model-gone
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-online-model-gone-help] setup=all notes=L
+online model-gone
+around wifi yes key
+until problem 1 200000
+settle
+select
+expect place 1
+[scr15-offline] setup=all notes=L
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-offline-help] setup=all notes=L
+around wifi yes key
+until problem 1 200000
+settle
+select
+expect place 1
+[scr15-transcribing] setup=all notes=L
+online timeout
+around wifi yes key
+until online 1
+wait 1200
+freeze
+[scr15-no-key] setup=all notes=L
+around
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 1 switch
+select
+[scr15-radio-no-wifi] setup=all notes=L
+around
+switch 700
+wait 700
+times 4 switch
+select
+[scr15-radio-connecting] setup=all notes=L
+around silent
+switch 700
+wait 700
+times 4 switch
+select
+wait 1500
+freeze
+[scr15-radio-playing] setup=all notes=L
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+before
+select
+wait 9000
+heard 3
+freeze
+[scr15-radio-unavailable] setup=all notes=L
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 60000
+freeze
+[scr15-deleted] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 4 switch
+select
+wait 5400
+freeze
+[scr15-delete-failed] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 4 switch
+card faulty
+select
+wait 3600
+freeze
+[scr15-all-deleted] setup=all notes=3
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+select
+wait 2200
+freeze
+[scr15-no-notes] setup=all notes=0
+around
+switch 700
+wait 700
+times 11 switch
+select
+wait 1200
+freeze
+[scr15-rec-failed] setup=all notes=L
+around
+select
+wait 5000
+card out
+wait 6000
+freeze
+[scr15-card-locked] setup=all notes=L
+card locked
+around
+select
+wait 2500
+freeze
+[scr16-no-notes] setup=D notes=0
+around
+asleep 900000
+[scr16-topic] setup=D notes=L
+around
+asleep 900000
+[scr16-topic-auto] setup=D notes=L
+set style 0
+around
+asleep 900000
+[scr16-topic-topography] setup=D notes=L
+set style 1
+around
+asleep 900000
+[scr16-topic-halftone] setup=D notes=L
+set style 2
+around
+asleep 900000
+[scr16-topic-constellation] setup=D notes=L
+set style 3
+around
+asleep 900000
+[scr16-topic-dither] setup=D notes=L
+set style 4
+around
+asleep 900000
+[scr16-topic-burst] setup=D notes=L
+set style 5
+around
+asleep 900000
+[scr16-charge-now] setup=all notes=L
+battery 3300
+on
+asleep 200000
+[scr17-battery-low] setup=D notes=L
+around
+battery 3550
+wait 40000
+[scr17-computer] setup=D notes=L
+around computer
+[scr17-phone] setup=D notes=L
+around phone
+[scr17-wifi] setup=D notes=L
+around wifi
+until wifi 1
+wait 1000
+[scr17-all-top] setup=D notes=L
+around wifi phone computer problem
+[scr17-all] setup=Left notes=L
+around wifi phone computer problem
+[scr18-long-and-strange] setup=all notes=L
+around
+times 13 switch
+[scr18-long-title-open] setup=D notes=L
+around
+times 13 switch
+select
+[scr18-long-word-open] setup=D notes=L
+around
+times 14 switch
+select
+[scr18-unsupported-open] setup=D notes=L
+around
+times 15 switch
+select
+[no-card] setup=all notes=L
+card out
+on
+[lacking-memory] setup=D notes=L
+lacking memory
+on
+
+# ---- What the design review missed: states that pass quickly or need a fault ----
+[scr5-held] setup=all notes=L
+around
+down select
+wait 3500
+freeze
+[scr3-failed-row] setup=all notes=L
+around
+times 9 switch
+[scr3-no-speech-row] setup=all notes=L
+around
+times 8 switch
+[scr11-delete-all-row] setup=all notes=L
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+[scr11-reset-row] setup=all notes=L
+around
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+switch
+[scr11-reset-erase] setup=all notes=L
+around
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+switch
+[scr12-battery-estimating] setup=D notes=0
+around
+computer on
+wait 780000
+switch
+wait 4000
+switch 700
+wait 700
+times 6 switch
+select
+wait 700
+switch
+
+[scr13-card-almost-full] setup=all notes=1@44
+around
+switch 700
+wait 700
+times 7 switch
+times 1 select
+switch
+[scr15-problem-after-10-s] setup=all notes=L
+around wrong yes key
+until problem 1
+wait 14000
+settle
+freeze
+[scr15-deleting] setup=all notes=L
+around
+times 1 switch
+times 1 select
+times 4 switch
+select
+wait 3100
+freeze
+[scr15-setup-needed] setup=all notes=L
+around yes no
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 1 switch
+select
+[scr17-charging] setup=Left notes=L
+around
+wait 3000
+battery 4200
+wait 20000
+times 2 switch
+wait 20000
+times 2 switch
+wait 20000
+times 3 switch
+[scr15-no-key-with-wifi] setup=all notes=L
+around wifi
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 1 switch
+select
+# States that need a fault or a peer in the middle of something.
+[scr15-storage-full] setup=all notes=L
+card full
+around
+select
+wait 2500
+freeze
+[scr13-storage-full] setup=D notes=L
+card full
+around
+switch 700
+wait 700
+times 7 switch
+select
+settle
+switch
+[scr15-cannot-play] setup=all notes=L
+card damage 26
+around
+times 1 switch
+times 1 select
+times 2 switch
+select
+wait 2500
+freeze
+[scr15-cannot-play-missing] setup=D notes=L
+card lose 26
+around
+times 1 switch
+times 1 select
+times 2 switch
+select
+wait 2500
+freeze
+[scr15-audio-missing] setup=all notes=3
+card lose 1
+online success
+around wifi yes key
+until problem 1 200000
+settle
+freeze
+[scr15-radio-failed] setup=all notes=L
+radio success
+sound broken
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 9000
+freeze
+[scr15-radio-buffering] setup=all notes=L
+radio stall
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+before
+select
+wait 9000
+heard 3
+freeze
+[scr15-syncing-row] setup=all notes=L
+around phone
+phone ask get 26 0 pcm
+phone freeze
+wait 1500
+freeze
+[scr17-syncing] setup=all notes=L
+around phone
+times 7 switch
+phone ask get 26 0 pcm
+phone freeze
+wait 1500
+freeze
+[scr15-sync-failed] setup=all notes=L
+around phone
+phone ask get 26 0 pcm
+phone freeze
+until problem 1 60000
+wait 1500
+freeze
+[scr15-sync-failed-help] setup=all notes=L
+around phone
+phone ask get 26 0 pcm
+phone freeze
+until problem 1 60000
+wait 1500
+select
+expect place 1
+[scr15-summarizing] setup=all notes=L
+online slow-text
+around wifi yes key
+until online 1
+wait 3200
+freeze
+[scr17-transcribing-dots] setup=all notes=L
+online timeout
+around wifi yes key
+until online 1
+times 6 switch
+wait 1200
+freeze
+[scr15-foreign-card] setup=all notes=0
+card foreign
+on

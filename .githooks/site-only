@@ -1,0 +1,17 @@
+#!/bin/sh
+# On the branch `website`, stops a commit that touches anything but the site: website is never merged into main, so other work
+# would be stuck there. A merge of main passes, also one with conflicts. Called by pre-commit.
+[ "$(git symbolic-ref -q --short HEAD)" = website ] || exit 0
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+
+# The site, and the few files elsewhere that have a part for it: what records the simulator, its credits, and the scan's
+# exception for its sounds. docs/images belongs to the README, so to main.
+other=$(git diff --cached --name-only --no-renames | grep -vE '^(Showcase/|docs/|Device/Firmware/(NOTICES\.md|tests/(CMakeLists\.txt|commit_hooks\.py)|tools/(scan\.py|sim/(showcase\.cpp|explore\.cpp|context_out\.h|sounds_out\.h)))$)'
+        git diff --cached --name-only --no-renames | grep '^docs/images/')
+[ -z "$other" ] && exit 0
+{
+  echo "Commit stopped: the branch website is only for the site. These belong on main:"
+  echo "$other" | sed 's/^/    /'
+  echo "Commit them in the folder where main is checked out; website then gets them by itself."
+} >&2
+exit 1

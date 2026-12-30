@@ -1,0 +1,2289 @@
+# Faults of S5-05 to S5-08: each state of the gesture table meets a restart, a cut, each card fault and a lost network.
+[restart--home-record] setup=D notes=L how=check
+around
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--home-record] setup=D notes=L how=check
+around
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--home-record] setup=D notes=L how=check
+around
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--home-record] setup=D notes=L how=check
+around
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--home-record] setup=D notes=L how=check
+around
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--home-note-first] setup=D notes=L how=check
+around
+times 1 switch
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--home-note-first] setup=D notes=L how=check
+around
+times 1 switch
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--home-note-first] setup=D notes=L how=check
+around
+times 1 switch
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--home-note-first] setup=D notes=L how=check
+around
+times 1 switch
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--home-note-first] setup=D notes=L how=check
+around
+times 1 switch
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--home-empty] setup=D notes=0 how=check
+around
+restart
+until place 0 12000
+wait 4000
+expect notes 0 place home
+expect recording 0
+[power--home-empty] setup=D notes=0 how=check
+around
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 0 place home
+expect recording 0
+[card-out--home-empty] setup=D notes=0 how=check
+around
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 0 place home
+[card-faulty--home-empty] setup=D notes=0 how=check
+around
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 0 || expect notes 1 || expect notes 0
+[card-slow--home-empty] setup=D notes=0 how=check
+around
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--explanation] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--explanation] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--explanation] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--explanation] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--explanation] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+select
+wait 700
+expect place explain
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--note] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--note] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--note] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--note] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--note] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--note-menu] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--note-menu] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--note-menu] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--note-menu] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--note-menu] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 3 switch
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--details] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--details] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--details] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--details] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--details] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--playback] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--playback] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--playback] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--playback] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--playback] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 1500
+expect place playing
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--undo] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+restart
+until place 0 12000
+wait 4000
+either expect notes 26 || expect notes 25
+expect recording 0
+[power--undo] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+either expect notes 26 || expect notes 25
+expect recording 0
+[card-out--undo] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+either expect notes 26 || expect notes 25
+[card-faulty--undo] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--undo] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+expect undo 1 place home
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--settings] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--settings] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--settings] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--settings] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--settings] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 3 switch
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--delete-all] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--delete-all] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--delete-all] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--delete-all] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--delete-all] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--recording-held] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+restart
+until place 0 12000
+wait 4000
+either expect notes 26 && expect place home || expect notes 27 && expect place home
+expect recording 0
+[power--recording-held] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+either expect notes 26 && expect place home || expect notes 27 && expect place home
+expect recording 0
+[card-out--recording-held] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+either expect notes 26 && expect place home || expect notes 27 && expect place home
+[card-faulty--recording-held] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--recording-held] setup=D notes=L how=check
+around
+down select
+wait 2600
+expect recording 1 held 1
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--recording-hands-free] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+restart
+until place 0 12000
+wait 4000
+either expect notes 26 && expect place home || expect notes 27 && expect place home
+expect recording 0
+[power--recording-hands-free] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+either expect notes 26 && expect place home || expect notes 27 && expect place home
+expect recording 0
+[card-out--recording-hands-free] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+either expect notes 26 && expect place home || expect notes 27 && expect place home
+[card-faulty--recording-hands-free] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--recording-hands-free] setup=D notes=L how=check
+around
+select
+wait 2600
+expect recording 1 held 0
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--radio] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--radio] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--radio] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+card out
+wait 9000
+expect awake 1 starts 1
+card in
+wait 9000
+expect starts 1
+[card-faulty--radio] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--radio] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+expect place radio volume 80 station 1
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--connect] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--connect] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--connect] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+card out
+wait 9000
+expect awake 1 starts 1
+card in
+wait 9000
+expect starts 1
+[card-faulty--connect] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--connect] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 9 switch
+select
+wait 1500
+expect place connect
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--connect-joining] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--connect-joining] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--connect-joining] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+card out
+wait 9000
+expect awake 1 starts 1
+card in
+wait 9000
+expect starts 1
+[card-faulty--connect-joining] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--connect-joining] setup=D notes=L how=check
+air Slow invented silent
+around
+both 3200
+wait 1200
+phone pair
+phone send Slow invented
+wait 700
+expect place connect
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[restart--home-record-new-problem] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+restart
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[power--home-record-new-problem] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+power off
+wait 2000
+power on
+until place 0 12000
+wait 4000
+expect notes 26 place home
+expect recording 0
+[card-out--home-record-new-problem] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+card out
+wait 9000
+up select
+wait 3000
+expect recording 0 place nocard awake 1 starts 1
+card in
+until place 0 9000
+wait 3000
+expect notes 26 place home
+[card-faulty--home-record-new-problem] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+card faulty
+wait 6000
+up select
+wait 3000
+select
+wait 3000
+switch
+wait 3000
+switch 700
+wait 9000
+expect starts 1
+card in
+restart
+until place 0 12000
+wait 3000
+either expect notes 26 || expect notes 27 || expect notes 25
+[card-slow--home-record-new-problem] setup=D notes=L how=check
+around wrong yes key
+until problem 1
+wait 600
+card slow
+wait 4000
+up select
+wait 30000
+select
+wait 20000
+switch 700
+wait 20000
+card fast
+wait 8000
+expect starts 1
+restart
+until place 0 12000
+[full-while-recording] setup=D notes=1@48 how=check
+around computer
+select
+wait 1300000
+expect recording 1
+wait 200000
+expect recording 0 notes 2 place home starts 1
+switch 700
+wait 700
+select
+wait 3000
+expect recording 0 notes 2
+times 1 switch
+select
+wait 1500
+expect place menu
+times 1 switch
+select
+wait 3000
+expect place playing
+[full-refused-at-9-MB] setup=D notes=1@48 how=check
+around computer
+select
+wait 1240000
+select
+wait 6000
+expect recording 0 notes 2
+switch 700
+wait 700
+select
+wait 3000
+expect recording 0 notes 2 place home
+[cut-reset-0] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 0
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-1] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 1
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-2] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 2
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-3] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 3
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-4] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 4
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-5] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 5
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-6] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 6
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-7] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+failstore 7
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 26 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-0] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 0
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-1] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 1
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-2] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 2
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-3] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 3
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-4] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 4
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-5] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 5
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-6] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 6
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-reset-erase-7] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+failstore 7
+select
+wait 700
+power off
+wait 500
+power on
+until place 0 30000
+wait 4000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+restart
+until place 0 12000
+wait 2000
+either expect notes 0 && lost Harbour && lost sk-invented && lost consent=1 || expect notes 26 && holds Harbour && holds sk-invented && holds consent=1
+[cut-network-0] setup=D notes=L how=check
+around wifi
+both 3200
+wait 1500
+air Second another-password
+phone pair
+failstore 0
+phone send Second another-password
+wait 9000
+power off
+power on
+until place 0 12000
+holds Harbour
+either holds Second && holds another-password || lost Second && lost another-password
+[cut-consent-0] setup=D notes=L how=check
+online success
+around wifi key
+until place 11 60000
+switch
+wait 700
+failstore 0
+select
+wait 2000
+power off
+power on
+until place 0 12000
+holds sk-invented
+holds Harbour
+[cut-setting-0] setup=D notes=L how=check
+around wifi key
+switch 700
+wait 700
+times 2 switch
+times 1 select
+times 2 switch
+failstore 0
+select
+wait 700
+select
+wait 700
+power off
+power on
+until place 0 12000
+holds Harbour
+holds sk-invented
+[cut-network-1] setup=D notes=L how=check
+around wifi
+both 3200
+wait 1500
+air Second another-password
+phone pair
+failstore 1
+phone send Second another-password
+wait 9000
+power off
+power on
+until place 0 12000
+holds Harbour
+either holds Second && holds another-password || lost Second && lost another-password
+[cut-consent-1] setup=D notes=L how=check
+online success
+around wifi key
+until place 11 60000
+switch
+wait 700
+failstore 1
+select
+wait 2000
+power off
+power on
+until place 0 12000
+holds sk-invented
+holds Harbour
+[cut-setting-1] setup=D notes=L how=check
+around wifi key
+switch 700
+wait 700
+times 2 switch
+times 1 select
+times 2 switch
+failstore 1
+select
+wait 700
+select
+wait 700
+power off
+power on
+until place 0 12000
+holds Harbour
+holds sk-invented
+[cut-network-2] setup=D notes=L how=check
+around wifi
+both 3200
+wait 1500
+air Second another-password
+phone pair
+failstore 2
+phone send Second another-password
+wait 9000
+power off
+power on
+until place 0 12000
+holds Harbour
+either holds Second && holds another-password || lost Second && lost another-password
+[cut-consent-2] setup=D notes=L how=check
+online success
+around wifi key
+until place 11 60000
+switch
+wait 700
+failstore 2
+select
+wait 2000
+power off
+power on
+until place 0 12000
+holds sk-invented
+holds Harbour
+[cut-setting-2] setup=D notes=L how=check
+around wifi key
+switch 700
+wait 700
+times 2 switch
+times 1 select
+times 2 switch
+failstore 2
+select
+wait 700
+select
+wait 700
+power off
+power on
+until place 0 12000
+holds Harbour
+holds sk-invented
+[cut-network-3] setup=D notes=L how=check
+around wifi
+both 3200
+wait 1500
+air Second another-password
+phone pair
+failstore 3
+phone send Second another-password
+wait 9000
+power off
+power on
+until place 0 12000
+holds Harbour
+either holds Second && holds another-password || lost Second && lost another-password
+[cut-consent-3] setup=D notes=L how=check
+online success
+around wifi key
+until place 11 60000
+switch
+wait 700
+failstore 3
+select
+wait 2000
+power off
+power on
+until place 0 12000
+holds sk-invented
+holds Harbour
+[cut-setting-3] setup=D notes=L how=check
+around wifi key
+switch 700
+wait 700
+times 2 switch
+times 1 select
+times 2 switch
+failstore 3
+select
+wait 700
+select
+wait 700
+power off
+power on
+until place 0 12000
+holds Harbour
+holds sk-invented
+[network-lost-online-success-100] setup=D notes=L how=check
+online success
+around wifi yes key
+until online 1 30000
+wait 100
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-success-400] setup=D notes=L how=check
+online success
+around wifi yes key
+until online 1 30000
+wait 400
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-success-900] setup=D notes=L how=check
+online success
+around wifi yes key
+until online 1 30000
+wait 900
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-success-1600] setup=D notes=L how=check
+online success
+around wifi yes key
+until online 1 30000
+wait 1600
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-success-2600] setup=D notes=L how=check
+online success
+around wifi yes key
+until online 1 30000
+wait 2600
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-success-5000] setup=D notes=L how=check
+online success
+around wifi yes key
+until online 1 30000
+wait 5000
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-slow-100] setup=D notes=L how=check
+online slow
+around wifi yes key
+until online 1 30000
+wait 100
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-slow-400] setup=D notes=L how=check
+online slow
+around wifi yes key
+until online 1 30000
+wait 400
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-slow-900] setup=D notes=L how=check
+online slow
+around wifi yes key
+until online 1 30000
+wait 900
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-slow-1600] setup=D notes=L how=check
+online slow
+around wifi yes key
+until online 1 30000
+wait 1600
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-slow-2600] setup=D notes=L how=check
+online slow
+around wifi yes key
+until online 1 30000
+wait 2600
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-slow-5000] setup=D notes=L how=check
+online slow
+around wifi yes key
+until online 1 30000
+wait 5000
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-timeout-100] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+wait 100
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-timeout-400] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+wait 400
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-timeout-900] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+wait 900
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-timeout-1600] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+wait 1600
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-timeout-2600] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+wait 2600
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-online-timeout-5000] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+wait 5000
+wifi gone
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 notes 27 starts 1
+wait 20000
+expect starts 1
+[network-lost-radio-200] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 200
+wifi gone
+wait 40000
+select
+wait 1500
+expect starts 1
+switch 700
+wait 800
+expect place home
+select
+wait 3000
+expect recording 1
+[network-lost-radio-900] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 900
+wifi gone
+wait 40000
+select
+wait 1500
+expect starts 1
+switch 700
+wait 800
+expect place home
+select
+wait 3000
+expect recording 1
+[network-lost-radio-2500] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 2500
+wifi gone
+wait 40000
+select
+wait 1500
+expect starts 1
+switch 700
+wait 800
+expect place home
+select
+wait 3000
+expect recording 1
+[network-lost-radio-6000] setup=D notes=L how=check
+radio success
+around wifi
+until wifi 1
+switch 700
+wait 700
+times 4 switch
+select
+wait 6000
+wifi gone
+wait 40000
+select
+wait 1500
+expect starts 1
+switch 700
+wait 800
+expect place home
+select
+wait 3000
+expect recording 1

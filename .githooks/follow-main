@@ -1,0 +1,41 @@
+#!/bin/sh
+# The branch `website` is `main` plus the site, so it follows main: called after a commit, merge or checkout (the hooks beside this).
+# On main it merges main into website: in its folder if website is checked out in one of its own, otherwise without touching any
+# file. If that is not possible it changes nothing and says what to do. On website it says when main is ahead. It never pushes,
+# and never makes the commit before it fail.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
+branch=$(git symbolic-ref -q --short HEAD) || exit 0
+git merge-base main website > /dev/null 2>&1 || exit 0
+say() { echo "website: $*" >&2; }
+
+if [ "$branch" = main ]; then
+  if ! git merge-base --is-ancestor main website; then
+    site=$(git worktree list --porcelain | awk '/^worktree /{w=substr($0,10)} $0=="branch refs/heads/website"{print w}')
+    later="Later: git switch website && git merge main"
+    if [ -z "$site" ]; then
+      old=$(git rev-parse website)
+      if ! tree=$(git merge-tree --write-tree website main 2> /dev/null); then
+        say "main could not be merged by itself, there are conflicts. $later"; exit 0
+      fi
+      new=$(git commit-tree "$tree" -p "$old" -p main -m "Merge branch 'main' into website") &&
+        git update-ref -m "merge main: follow-main" refs/heads/website "$new" "$old" || { say "is behind main. $later"; exit 0; }
+    elif [ -n "$(git -C "$site" status --porcelain --untracked-files=no)" ]; then
+      say "is behind main. It has unfinished changes, so nothing was merged. Later, in $site: git merge main"; exit 0
+    elif ! git -C "$site" merge -q --no-edit main > /dev/null 2>&1; then
+      git -C "$site" merge --abort 2> /dev/null
+      say "main could not be merged by itself. In $site: git merge main, and solve the conflicts"; exit 0
+    fi
+    say "now has the latest main (not pushed)"
+  fi
+elif [ "$branch" = website ]; then
+  git merge-base --is-ancestor main website || say "is behind main. To catch up: git merge main"
+else
+  exit 0
+fi
+
+# The recordings on the site show the firmware as it was when they were made.
+made=$(git log -1 --format=%H website -- docs/recorded)
+if [ -n "$made" ] && ! git diff --quiet "$made" website -- Device/Firmware/app Device/Firmware/core; then
+  say "the firmware changed since its simulator was recorded. To record again, on website: Showcase/build.sh"
+fi
+exit 0

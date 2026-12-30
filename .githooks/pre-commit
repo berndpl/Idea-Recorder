@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stops a commit that contains something private, or other work on the branch website. Set up once per copy:
+# git config core.hooksPath .githooks
+top=$(git rev-parse --show-toplevel)
+"$top/.githooks/site-only" || exit 1
+exec python3 "$top/Device/Firmware/tools/scan.py" --staged

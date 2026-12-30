@@ -1,0 +1,1202 @@
+# Journeys: the acceptance criteria of spec chapter 7 that a simulated Recorder can rehearse, one block each.
+# They run on the real application with stand-in servers. Criteria marked HW still need the owner's board: docs/VALIDATE.md.
+# no card, then an empty one: Home without a restart
+[AC-BOOT-1] setup=D notes=0 how=check
+card out
+on
+expect place nocard starts 1
+card in
+until place 0 8000
+expect place home notes 0 starts 1
+# blank flash and card: Home, empty, Record focused, nothing in the way
+[AC-BOOT-2] setup=D notes=0 how=check
+on
+expect place home notes 0 position -1 problem 0 awake 1
+calls none api.openai.com
+# never connected: record 10 s, read, play, delete, undo, delete again
+[AC-BOOT-3] setup=D notes=0 how=check
+on
+select
+wait 10500
+select
+wait 4000
+expect notes 1 place home position -1
+switch
+wait 700
+select
+wait 1500
+expect place menu
+times 1 switch
+select
+wait 2000
+expect place playing
+select
+wait 1500
+expect place menu
+times 1 switch
+select
+wait 1500
+expect undo 1
+select
+wait 1500
+expect undo 0 notes 1
+select
+wait 1500
+double switch
+select
+until undo 1 2000
+wait 5000
+expect undo 0 notes 0 problem 0
+# too little memory: says so, no restart, card untouched
+[AC-BOOT-4] setup=D notes=L how=check
+lacking 8 MB PSRAM
+on
+wait 30000
+expect starts 1
+# a week without any network: no request, no problem sign, Record always records
+[AC-OFF-1] setup=D notes=L how=check
+on
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 problem 0 place home
+expect position -1 place home
+asleep
+wait 86400000
+lower
+awake
+wait 4000
+expect place home position -1
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 problem 0 place home
+expect position -1 place home
+asleep
+wait 86400000
+lower
+awake
+wait 4000
+expect place home position -1
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 problem 0 place home
+expect position -1 place home
+asleep
+wait 86400000
+lower
+awake
+wait 4000
+expect place home position -1
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 problem 0 place home
+expect position -1 place home
+asleep
+wait 86400000
+lower
+awake
+wait 4000
+expect place home position -1
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 problem 0 place home
+expect position -1 place home
+asleep
+wait 86400000
+lower
+awake
+wait 4000
+expect place home position -1
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 problem 0 place home
+expect position -1 place home
+asleep
+wait 86400000
+lower
+awake
+wait 4000
+expect place home position -1
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect recording 0 problem 0 place home
+expect position -1 place home
+asleep
+wait 86400000
+lower
+awake
+wait 4000
+expect place home position -1
+expect notes 33 cold 0
+calls none api.openai.com
+# Radio without Wi-Fi explains and returns
+[AC-OFF-2-radio] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 4 switch
+times 1 select
+wait 1500
+expect place explain
+select
+wait 1500
+expect place sheet
+# a connected Recorder loses everything: recording goes on
+[AC-OFF-3] setup=D notes=L how=check
+online success
+around wifi phone yes key
+until wifi 1
+wait 5000
+wifi gone
+phone gone
+wait 60000
+lower
+awake
+wait 11000
+expect place home
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect notes 27 recording 0
+# 200 quick presses: none missed, none doubled
+[AC-UI-3] setup=D notes=L how=check
+around
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+switch
+wait 260
+wait 1500
+expect position 3
+# a press during a refresh acts once, afterwards
+[AC-UI-4] setup=D notes=L how=check
+around
+switch
+wait 100
+switch 700
+wait 2500
+expect place home position -1
+switch
+wait 300
+switch
+wait 2500
+expect position 1
+# Down: the uppermost button is Select, the same physical button still wakes
+[AC-UI-6] setup=D notes=L how=check
+set orientation 2
+around
+upper
+wait 1200
+expect position 0
+switch 700
+wait 700
+lower
+wait 3000
+expect recording 1
+lower
+wait 4000
+asleep
+upper
+wait 3500
+expect awake 0
+lower
+wait 3500
+expect awake 1 place home recording 0
+# with no press the note is gone after the window
+[AC-UI-7] setup=D notes=L how=check
+around
+times 1 switch
+times 1 select
+times 1 switch
+double switch
+select
+until undo 1 2000
+wait 4500
+expect undo 0 notes 25
+# reading 24 pages stays free of old text: full refreshes keep coming
+[AC-UI-10] setup=D notes=L how=check
+around
+times 1 switch
+times 24 select
+switch 700
+wait 3000
+expect place home cold 0
+# double-tap from the list never shows the note first
+[AC-UI-5] setup=D notes=L how=check
+around
+times 1 switch
+double select
+wait 200
+expect place home recording 1
+# 1.7 s is discarded
+[AC-REC-4-short] setup=D notes=L how=check
+around
+select
+wait 1100
+select
+wait 4000
+expect notes 26
+# 5 s of silence is discarded
+[AC-REC-4-silence] setup=D notes=L how=check
+around
+sound silence
+select
+wait 6000
+select
+wait 4000
+expect notes 26
+# a recording ends by itself at 60 minutes
+[AC-REC-5] setup=D notes=L how=check
+around
+select
+wait 3590000
+expect recording 1
+wait 20000
+expect recording 0 notes 27 awake 1
+# power fails while recording: a playable note, no more than 5 s missing
+[AC-REC-8] setup=D notes=L how=check
+around
+select
+wait 23000
+power off
+wait 1000
+power on
+until place 0 10000
+wait 3000
+expect notes 27
+times 1 switch
+select
+wait 1500
+expect place menu
+times 1 switch
+select
+wait 14000
+expect place playing
+# nearly empty battery while recording: saved, then Charge now
+[AC-REC-11] setup=D notes=L how=check
+around
+select
+wait 8000
+battery 3200
+wait 15000
+power off
+battery 4000
+power on
+until place 0 10000
+expect notes 27
+# card pulled while idle: asks for it, and goes on with it
+[AC-STO-3-idle] setup=D notes=L how=check
+around
+card out
+wait 8000
+expect place nocard awake 1
+card in
+until place 0 8000
+expect notes 26 starts 1
+# card pulled while recording
+[AC-STO-3-recording] setup=D notes=L how=check
+around
+select
+wait 6000
+card out
+wait 8000
+expect place nocard recording 0 starts 1
+card in
+until place 0 8000
+expect notes 27
+# card pulled while playing
+[AC-STO-3-playing] setup=D notes=L how=check
+around
+times 2 switch
+times 1 select
+times 2 switch
+select
+wait 3000
+card out
+wait 12000
+expect place nocard starts 1
+card in
+until place 0 8000
+expect notes 26
+# a locked card can be read; recording says why not
+[AC-STO-2-locked] setup=D notes=L how=check
+card locked
+around
+times 1 switch
+times 1 select
+expect place note
+switch 700
+wait 700
+switch 700
+wait 700
+select
+wait 3000
+expect recording 0 place home notes 26
+# sleep begins on time
+[AC-PWR-1-30s] setup=D notes=L how=check
+set sleep 3
+around
+switch 700
+wait 27000
+expect awake 1
+asleep 9000
+# sleep begins on time
+[AC-PWR-1-60s] setup=D notes=L how=check
+set sleep 0
+around
+switch 700
+wait 57000
+expect awake 1
+asleep 9000
+# sleep begins on time
+[AC-PWR-1-120s] setup=D notes=L how=check
+set sleep 1
+around
+switch 700
+wait 117000
+expect awake 1
+asleep 9000
+# sleep begins on time
+[AC-PWR-1-300s] setup=D notes=L how=check
+set sleep 2
+around
+switch 700
+wait 297000
+expect awake 1
+asleep 9000
+# an unreachable network does not keep it awake: at most 3 minutes more
+[AC-PWR-2-network] setup=D notes=L how=check
+online timeout
+around wifi yes key
+asleep 260000
+# at a computer it waits 10 minutes
+[AC-PWR-2-computer] setup=D notes=L how=check
+around computer
+switch 700
+wait 590000
+expect awake 1
+asleep 25000
+# Connect rests after 5 minutes
+[AC-PWR-2-connect] setup=D notes=L how=check
+around
+both 3200
+wait 290000
+expect awake 1 place connect
+asleep 30000
+# after waking Home shows, and the waking press did nothing else
+[AC-PWR-3] setup=D notes=L how=check
+around
+times 3 switch
+asleep
+lower
+wait 3500
+expect place home position -1 recording 0 awake 1
+# a long waking press does not open Settings
+[AC-PWR-3-hold] setup=D notes=L how=check
+around
+asleep
+lower 1500
+wait 3000
+expect place home position -1 recording 0
+# a press while the sleep picture is drawn returns to Home
+[AC-PWR-4] setup=D notes=L how=check
+around
+before
+until settled 1
+wait 57000
+expect awake 1
+lower
+wait 3000
+expect awake 1 place home
+# Charge now: starts at 10 %, waking shows it again, a charger frees it
+[AC-PWR-5] setup=D notes=L how=check
+battery 3300
+on
+asleep 200000
+lower
+wait 1500
+asleep 60000
+expect awake 0
+computer on
+lower
+wait 5000
+expect awake 1 place home
+select
+wait 3000
+expect recording 1
+select
+wait 3000
+expect notes 27
+# restart in Connect: notes, settings and networks survive
+[AC-PWR-6-connect] setup=D notes=L how=check
+around wifi phone
+until wifi 1
+both 3200
+wait 1500
+expect place connect
+restart
+until place 0 9000
+expect notes 26
+holds Harbour
+until wifi 1 30000
+# restart while transcribing: the waiting note goes on
+[AC-PWR-6-online] setup=D notes=L how=check
+online success
+around wifi yes key
+until online 1 30000
+restart
+until place 0 9000
+until online 1 60000
+until online 0 60000
+expect notes 26
+# a display that never answers: recording works, is saved, and it sleeps
+[AC-PWR-9] setup=D notes=L how=check
+around
+panel dead
+select
+wait 4000
+select
+wait 12000
+expect notes 27
+asleep 120000
+# wrong password: Problem, a second try without leaving Connect
+[AC-CON-2] setup=D notes=L how=check
+around
+both 3200
+wait 1500
+air Harbour invented-password
+phone pair
+phone send Harbour wrong-password
+wait 20000
+expect place connect wifi 0
+lost wrong-password
+phone send Harbour invented-password
+until wifi 1 30000
+expect place connect
+holds invented-password
+# leaving at once: Home, and a held recording starts normally
+[AC-CON-3-opening] setup=D notes=L how=check
+around
+both 3200
+wait 200
+select
+wait 700
+expect place home
+down select
+wait 3000
+expect recording 1 held 1
+up select
+wait 4000
+expect notes 27
+# leaving while joining
+[AC-CON-3-joining] setup=D notes=L how=check
+around
+both 3200
+wait 1500
+air Harbour invented-password silent
+phone pair
+phone send Harbour invented-password
+wait 1500
+select
+wait 1500
+expect place home
+select
+wait 3000
+expect recording 1
+select
+wait 4000
+expect notes 27
+# power cut during setup: networks are the old or the new set
+[AC-CON-5] setup=D notes=L how=check
+around wifi
+both 3200
+wait 1500
+air Second another-password
+phone pair
+phone send Second another-password
+power off
+wait 500
+power on
+until place 0 10000
+holds Harbour
+# Connect opens with everything already connected
+[AC-CON-6] setup=D notes=L how=check
+around wifi phone
+until wifi 1
+both 3200
+wait 1500
+expect place connect wifi 1 ble 1
+# a key, but online processing off: no word to the provider, sleep included
+[AC-PRV-1] setup=D notes=L how=check
+online success
+around wifi no key
+until wifi 1
+select
+wait 3000
+select
+wait 60000
+asleep 400000
+wait 86400000
+lower
+wait 60000
+calls none api.openai.com
+# a stored key without a recorded choice sends nothing
+[AC-PRV-3] setup=D notes=L how=check
+online success
+around wifi key
+until wifi 1
+wait 40000
+calls none api.openai.com
+# the device asks; nothing is sent before a yes, and a yes sends the waiting notes
+[AC-PRV-7] setup=D notes=L how=check
+online success
+around wifi key
+until place 11 60000
+calls none api.openai.com
+switch
+wait 700
+select
+wait 1500
+expect place home
+until online 1 30000
+calls some api.openai.com
+holds consent=1
+# No survives a restart, and it does not ask again
+[AC-PRV-8] setup=D notes=L how=check
+online success
+around wifi key
+until place 11 60000
+select
+wait 1500
+expect place home
+holds consent=2
+restart
+until place 0 9000
+wait 40000
+expect place home
+calls none api.openai.com
+# Reset: everything private is gone, the notes stay
+[AC-PRV-5-keep] setup=D notes=L how=check
+around wifi phone yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+expect place reset
+times 1 switch
+times 1 select
+expect place resetcard
+select
+wait 12000
+expect place home notes 26
+lost Harbour
+lost sk-invented
+lost consent=1
+# Reset with erasing the card
+[AC-PRV-5-erase] setup=D notes=L how=check
+around wifi yes key
+until wifi 1
+switch 700
+wait 700
+times 10 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+times 1 select
+expect place resetcard
+times 1 switch
+select
+wait 20000
+expect place home notes 0
+lost Harbour
+lost sk-invented
+# the log holds no words, names, networks or keys
+[AC-PRV-6] setup=D notes=L how=check
+online success
+around wifi phone yes key
+until wifi 1
+until online 1 30000
+until online 0 90000
+times 2 switch
+times 3 select
+quietlog Harbour
+quietlog invented
+quietlog Lighthouse
+quietlog sk-
+# Wi-Fi sync off: transcription still works
+[AC-LOC-1] setup=D notes=L how=check
+online success
+set wifisync 0
+around wifi yes key
+until wifi 1
+until online 1 30000
+calls some api.openai.com
+# a new transcript opens by itself if nothing was pressed
+[AC-ONL-3-open] setup=D notes=L how=check
+online success
+around wifi yes key
+until wifi 1
+wait 20000
+select
+wait 4000
+select
+until place 2 60000
+# and does not after a press
+[AC-ONL-3-stay] setup=D notes=L how=check
+online slow
+around wifi yes key
+until wifi 1
+wait 20000
+select
+wait 4000
+select
+wait 400
+switch
+wait 40000
+expect place home position 0
+# recording starts normally while an upload is running
+[AC-ONL-4] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+select
+wait 700
+expect recording 1
+wait 3000
+select
+wait 4000
+expect notes 27
+# a failing provider never costs a recording
+[AC-ONL-1-silence] setup=D notes=L how=check
+online silence
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# a failing provider never costs a recording
+[AC-ONL-1-401] setup=D notes=L how=check
+online 401
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# a failing provider never costs a recording
+[AC-ONL-1-429-load] setup=D notes=L how=check
+online 429-load
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# a failing provider never costs a recording
+[AC-ONL-1-429-credit] setup=D notes=L how=check
+online 429-credit
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# a failing provider never costs a recording
+[AC-ONL-1-500] setup=D notes=L how=check
+online 500
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# a failing provider never costs a recording
+[AC-ONL-1-timeout] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# a failing provider never costs a recording
+[AC-ONL-1-cut-reply] setup=D notes=L how=check
+online cut-reply
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# a failing provider never costs a recording
+[AC-ONL-1-model-gone] setup=D notes=L how=check
+online model-gone
+around wifi yes key
+until online 1 30000
+wait 30000
+expect notes 26
+select
+wait 10500
+expect awake 1
+# Delete all: the arrow keeps, the row deletes
+[T-delete-all] setup=D notes=L how=check
+around
+switch 700
+wait 700
+times 11 switch
+times 1 select
+expect place deleteall focus -1
+times 1 switch
+select
+wait 9000
+expect place home notes 0
+# Delete all while a transcription holds a note
+[T-delete-all-online] setup=D notes=L how=check
+online timeout
+around wifi yes key
+until online 1 30000
+switch 700
+wait 700
+times 11 switch
+times 1 select
+times 1 switch
+select
+wait 15000
+expect place home notes 0
+# a low battery refuses to record
+[REQ-REC-refused-low] setup=D notes=L how=check
+around
+battery 3300
+wait 9000
+select
+wait 1500
+expect recording 0

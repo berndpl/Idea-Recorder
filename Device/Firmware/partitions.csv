@@ -1,0 +1,10 @@
+# 8 MB flash. Two places for the program, so that a later version can be installed beside the running one; today
+# updates come over USB into the first. Settings and pairings lie in front of both and are not touched by an update.
+# No place for crash dumps: they would hold note text and passwords.
+# The image must stay below 2,890,816 bytes (tools/size_gate.py); a place holds 3,145,728.
+# Name,    Type, SubType, Offset,   Size
+nvs,       data, nvs,     0x9000,   0x6000
+otadata,   data, ota,     0xf000,   0x2000
+settings,  data, nvs,     0x11000,  0x8000
+ota_0,     app,  ota_0,   0x20000,  0x300000
+ota_1,     app,  ota_1,   0x320000, 0x300000

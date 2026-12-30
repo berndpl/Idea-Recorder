@@ -1,0 +1,26 @@
+# Local inputs with private content. Only the firmware is committed.
+.local/
+# Its place until 2026-12-29, now .local/References. Still ignored, so that an old copy cannot be committed.
+/References
+.tools/
+.DS_Store
+# Build output and evidence that may show private reference captures.
+build/
+build-*/
+managed_components/
+sdkconfig
+sdkconfig.old
+__pycache__/
+*.pyc
+node_modules/
+# Left behind by programs that were run here: coverage data and logs.
+*.profraw
+*.log
+/log-*.txt
+/Device/Firmware/out/
+# Flash backups contain credentials.
+/Device/Firmware/backups/
+# Optional MP3 encoder, fetched by the builder (setup guide, MP3 chapter).
+/Device/Firmware/external/
+# Page of the performance-check tool, made from the files beside it
+/Device/Firmware/performance/index.html

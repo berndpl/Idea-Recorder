@@ -1,0 +1,19 @@
+menu "Recorder"
+    config RECORDER_DEVELOPMENT
+        bool "Development image"
+        default n
+        help
+            Adds commands over USB, a test identity that the Ideas app does not find, and a timer that ends every
+            sleep within 2 minutes. Must never be given to users.
+    config RECORDER_SELFTEST
+        bool "Self-test instead of the application"
+        depends on RECORDER_DEVELOPMENT
+        default n
+        help
+            Tries each part of the board once; see docs/DEPLOY.md. Built by tools/build.sh selftest.
+    config RECORDER_MP3
+        bool "Include the MP3 encoder module"
+        default n
+        help
+            Off in every published image. See the chapter "Optional: smaller audio files with MP3" of the setup guide.
+endmenu

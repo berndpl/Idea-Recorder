@@ -1,0 +1,3 @@
+# The one encoder and version this build accepts. No real encoder has been confirmed yet (spec Q17): until then this
+# names the project's own stand-in from tests/fixtures/mp3_encoder, which writes silence.
+stand-in 1.0

@@ -1,0 +1,269 @@
+# The 49 reference states of spec 3.10, reached the way states.js says. Setup O is the owner's.
+[home-record] setup=O
+around wifi phone computer problem
+[home-newest] setup=O
+around wifi phone computer problem
+switch
+[home-list] setup=O
+around wifi phone computer problem
+times 2 switch
+[home-untranscribed] setup=O
+around wifi phone computer problem
+times 3 switch
+[home-page2] setup=O
+around wifi phone computer problem
+times 9 switch
+[top-home-record] setup=O-top
+around wifi phone computer problem
+[home-recording] setup=O
+around phone
+select
+wait 9000
+select
+wait 1800
+[home-recording-focused] setup=O
+around phone
+select
+wait 9000
+select
+wait 1800
+switch
+[top-home-recording] setup=O-top
+around phone
+select
+wait 9000
+select
+wait 1800
+[top-home-newest] setup=O-top
+around wifi phone computer problem
+switch
+[note-visual] setup=O
+around wifi phone computer problem
+times 1 switch
+select
+[note-transcript] setup=O
+around wifi phone computer problem
+times 1 switch
+times 2 select
+[note-transcript-next] setup=O
+around wifi phone computer problem
+times 1 switch
+times 3 select
+[top-note-visual] setup=O-top
+around wifi phone computer problem
+times 1 switch
+select
+[top-note-transcript] setup=O-top
+around wifi phone computer problem
+times 1 switch
+times 2 select
+[actions-back] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+switch
+[actions-play] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 2 switch
+[actions-details] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+[actions-delete] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 4 switch
+[playing] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 2 switch
+select
+[untranscribed-actions] setup=O
+around wifi phone computer problem
+times 3 switch
+select
+[pending-delete] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 4 switch
+select
+wait 1200
+freeze
+[details-list] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+select
+[details-transcript-focus] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+switch
+[detail-transcript] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 1 switch
+select
+[detail-formatted] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 2 switch
+select
+[detail-topic] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 3 switch
+select
+[detail-insights] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 4 switch
+select
+[detail-category] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 5 switch
+select
+[detail-suggested] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 6 switch
+select
+[detail-reflection] setup=O
+around wifi phone computer problem
+times 1 switch
+times 1 select
+times 3 switch
+times 1 select
+times 7 switch
+select
+[settings] setup=O
+around wifi phone computer problem
+switch 700
+[settings-text-focus] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 2 switch
+[settings-deleteall-focus] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 11 switch
+[deleteall-confirm] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 11 switch
+select
+[text] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 2 switch
+select
+[layout] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 3 switch
+select
+[layout-focus] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 3 switch
+times 1 select
+switch
+[sound] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 5 switch
+select
+[sound-focus] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 5 switch
+times 1 select
+switch
+[battery-day] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 6 switch
+select
+[battery-recent] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 6 switch
+times 1 select
+switch
+[battery-week] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 6 switch
+times 1 select
+times 2 switch
+[storage-usage] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 7 switch
+select
+[storage-card] setup=O
+around wifi phone computer problem
+switch 700
+wait 700
+times 7 switch
+times 1 select
+switch
+[sleep-settings] setup=O
+set style 1
+around wifi phone computer problem
+switch 700
+wait 700
+times 8 switch
+select
+[sleep-settings-focus] setup=O
+set style 1
+around wifi phone computer problem
+switch 700
+wait 700
+times 8 switch
+times 1 select
+switch
+[widget-topic] setup=O
+set style 1
+around wifi phone
+asleep 900000
