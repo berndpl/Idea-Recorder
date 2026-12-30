@@ -2,10 +2,12 @@
 
 **A pocket recorder for spoken ideas, with an e-paper screen and two buttons.**
 
+### [▶ Try the simulator in your browser](https://plontsch.de/Idea-Recorder/simulator.html)
+
 <img src="docs/images/device.jpg" width="800" alt="The Recorder in a hand: a small purple case with a red and a yellow button at the side, and the list of notes on its screen">
 
-Press a button and say the idea. The recording is saved on the memory card, without a phone, an account or a network. If you
-turn on online processing, the Recorder also writes down what you said, gives it a title and draws it.
+Press a button and say the idea. The recording is saved on the memory card. If you like, the Recorder also writes down what you
+said, gives it a title and draws it.
 
 <table>
   <tr>
@@ -24,8 +26,16 @@ turn on online processing, the Recorder also writes down what you said, gives it
 
 <sub>Drawn by the firmware in the simulator, with invented notes.</sub>
 
-**Early, and built for personal use.** It runs on a real Recorder, but there are no ready-made downloads: you build the
-firmware and the app yourself. See [what works and what is untested](Device/Firmware/docs/STATUS.md).
+## Works offline, connects if you want
+
+On its own, it is a simple recorder: no phone, account or network needed. Every connection is optional, and you can add them one by one.
+
+| Connect | To | You need |
+|---|---|---|
+| **Nothing** | Record, browse and play your ideas | A memory card |
+| **Ideas**, the Mac app | Read, hear and use them on your Mac | The same Wi-Fi |
+| **OpenAI** | Get the text, a title, a drawing, a reflection and next steps | Wi-Fi and your own API key, at your cost |
+| **GitHub Copilot, Claude Code or OpenAI Codex** | Start a session from an idea, or add it to a recent one | Ideas, the idea's text, and the tool on your Mac |
 
 ## Ideas, the Mac app
 
@@ -57,9 +67,8 @@ From an open note, you can move on with the idea:
 
 ## The Recorder
 
-- **One press to record.** No app, network or account needed.
+- **One press to record.**
 - **Draws your ideas.** Notes become a picture of their topic, which stays on the screen while it sleeps.
-- **Online only if you want.** With your own OpenAI key, it writes down, titles and translates what you said.
 
 It runs on the [Waveshare ESP32-S3-ePaper-1.54](https://www.waveshare.com/esp32-s3-epaper-1.54.htm), **version V2** (printed on the
 board; V1 does not work). You also need a microSD card, a USB-C cable that carries data, and a battery to take it along.
