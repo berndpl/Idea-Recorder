@@ -16,6 +16,10 @@ First public version, for the Mac.
 - On the Mac: optionally use voices from another speech program through a small script, off by default.
 - Builds without any additional packages or setup.
 
+## 1.2 (build 8), 2026-12-30
+
+- A new app icon: mint squares on dark blue.
+
 ## 1.2 (build 7), 2026-12-30
 
 - Drawings show the title and up to three ideas, unless you chose otherwise.

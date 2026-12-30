@@ -1,20 +1,89 @@
 {
   "fill" : {
-    "solid" : "srgb:0.00000,0.00000,0.00000,1.00000"
+    "solid" : "display-p3:0.11765,0.11765,0.18039,1.00000"
   },
   "groups" : [
     {
       "layers" : [
         {
+          "blend-mode" : "plus-darker",
           "fill" : {
-            "solid" : "srgb:1.00000,0.17647,0.33333,1.00000"
+            "solid" : "display-p3:0.58039,0.88627,0.83529,0.45000"
           },
           "glass" : true,
           "hidden" : false,
-          "image-name" : "AppIcon.svg",
-          "name" : "Geometricon",
+          "image-name" : "AppIcon-4.svg",
+          "name" : "Shape 5",
           "position" : {
-            "scale" : 0.9153754469606674,
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "blend-mode" : "plus-darker",
+          "fill" : {
+            "solid" : "display-p3:0.58039,0.88627,0.83529,0.58750"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "AppIcon-3.svg",
+          "name" : "Shape 4",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "blend-mode" : "plus-darker",
+          "fill" : {
+            "solid" : "display-p3:0.58039,0.88627,0.83529,0.72500"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "AppIcon-2.svg",
+          "name" : "Shape 3",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "blend-mode" : "plus-darker",
+          "fill" : {
+            "solid" : "display-p3:0.58039,0.88627,0.83529,0.86250"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "AppIcon-1.svg",
+          "name" : "Shape 2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "blend-mode" : "plus-darker",
+          "fill" : {
+            "solid" : "display-p3:0.58039,0.88627,0.83529,1.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "AppIcon-0.svg",
+          "name" : "Shape 1",
+          "position" : {
+            "scale" : 1,
             "translation-in-points" : [
               0,
               0
@@ -23,7 +92,7 @@
         },
         {
           "fill" : {
-            "solid" : "display-p3:1.00000,0.72157,0.50196,0.20000"
+            "solid" : "display-p3:0.58039,0.88627,0.83529,0.20000"
           },
           "glass" : false,
           "hidden" : false,
