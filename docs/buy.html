@@ -16,22 +16,33 @@
 
   <!-- Answers go to the address in data-endpoint (a form service that takes JSON); without one they stay in this browser only. -->
   <main>
-    <!-- data-endpoint: the address of the form at Forminit, https://forminit.com/f/… It is public by nature, not a secret. -->
-    <form class="ask" id="ask" data-endpoint="https://forminit.com/f/aq6ptjnpwlm" novalidate>
+    <!-- data-endpoint: the address of the form at Forminit, https://forminit.com/f/… It is public by nature, not a secret.
+         data-counter: the address that counts visits, https://….goatcounter.com/count. Empty: nothing is counted. -->
+    <form class="ask" id="ask" data-endpoint="https://forminit.com/f/aq6ptjnpwlm" data-counter="" novalidate>
       <h1>Would you buy this?</h1>
       <p class="lede">It isn't for sale yet. Your answer decides whether it will be.</p>
 
       <fieldset class="would">
         <legend class="visually-hidden">Would you buy this?</legend>
-        <label><input type="radio" name="would" value="yes" checked><span>Yes</span></label>
+        <label><input type="radio" name="would" value="yes"><span>Yes</span></label>
         <label><input type="radio" name="would" value="maybe"><span>Maybe</span></label>
         <label><input type="radio" name="would" value="no"><span>No</span></label>
       </fieldset>
 
-      <section class="worth" id="worth">
-        <h2><label for="price">How much would it be worth to you?</label></h2>
-        <output class="amount" id="amount" for="price" aria-live="polite">$79</output>
-        <input type="range" id="price" name="price" min="0" max="200" step="1" value="79">
+      <fieldset class="which">
+        <legend>Which one would you want? <span class="optional">Optional</span></legend>
+        <div class="choices">
+          <label><input type="radio" name="which" value="finished"><span><b>Finished</b>Ready to use</span></label>
+          <label><input type="radio" name="which" value="kit"><span><b>A kit</b>All the parts, you put it together</span></label>
+          <label><input type="radio" name="which" value="build"><span><b>Build it myself</b>Free instructions, your own parts</span></label>
+        </div>
+      </fieldset>
+
+      <!-- No price is set until the visitor sets one, and then none is sent: a number nobody chose says nothing. -->
+      <section class="worth unset" id="worth">
+        <h2><span id="price-asked">How much would it be worth to you?</span> <span class="optional">Optional</span></h2>
+        <output class="amount" id="amount" for="price" aria-live="polite">$–</output>
+        <input type="range" id="price" name="price" min="0" max="200" step="1" value="0" autocomplete="off" aria-labelledby="price-asked" aria-valuetext="Not set">
         <div class="ends" aria-hidden="true"><span>$0</span><span>$200+</span></div>
       </section>
 
@@ -46,10 +57,12 @@
         <p class="fine" id="fine" aria-live="polite">Only to tell you about the Recorder. No newsletter.</p>
         <details class="privacy">
           <summary>What happens with my answer?</summary>
-          <p>Your answer, the price and, if you give it, your email address go to Bernd Plontsch through the form service
+          <p>Your answers and, if you give it, your email address go to Bernd Plontsch through the form service
             <a href="https://forminit.com/privacy-policy/">Forminit</a>, which stores them in the EU, together with your IP address and
             the rough location it gives. They are used only to decide whether to
             make the Recorder and to tell you about it. To have your answer deleted, <a href="https://www.linkedin.com/in/bernd-plontsch-14538b13">write to me</a>.</p>
+          <p id="counted" hidden>Visits to this page and sent answers are counted with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>,
+            without cookies. It gets the page you came from, but not what you answer.</p>
         </details>
       </section>
 
