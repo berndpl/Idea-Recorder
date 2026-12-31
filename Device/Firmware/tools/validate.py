@@ -46,7 +46,7 @@ CAPTURE = ("capture", [PY, "tools/capture.py", "--parts", "10"])
 CHECKS = {
     "test": ("TEST: all tests with memory and undefined-behavior checks, the contract and online clients, the deployment tool's tests, the dependency rules",
              [[s] for s in host()] + [[part("tests", i, 4) for i in range(4)] + [part("device_tests", i, 3) for i in range(3)] + [("glue_tests", ["build-host/glue_tests"])]
-              + [JOURNEYS, CONTRACT, ONLINE, ("rules", [PY, "tools/rules.py"]), ("bench-guard", [PY, "tests/bench_guard.py"]), ("performance", [PY, "tests/performance_history.py"]), ("cut-answers", [IDF_PY, "tests/cut_answers.py"]), ("read-settings", [IDF_PY, "tests/read_settings.py"]), ("commit-hooks", [PY, "tests/commit_hooks.py"]), ("deploy-tool", [IDF_PY, "tests/deploy/run.py"])]]),
+              + [JOURNEYS, CONTRACT, ONLINE, ("rules", [PY, "tools/rules.py"]), ("bench-guard", [PY, "tests/bench_guard.py"]), ("performance", [PY, "tests/performance_history.py"]), ("cut-answers", [IDF_PY, "tests/cut_answers.py"]), ("read-settings", [IDF_PY, "tests/read_settings.py"]), ("commit-hooks", [PY, "tests/commit_hooks.py"]), ("deploy-tool", [IDF_PY, "tests/deploy/run.py"]), ("download", [IDF_PY, "tests/download.py"])]]),
     "build-dev": ("BUILD-DEV: the development image, its size and fixed memory", [[("build", ["bash", "tools/build.sh", "dev"])]]),
     "build-release": ("BUILD-REL: the release image, its size and fixed memory", [[("build", ["bash", "tools/build.sh", "release"])]]),
     "build-selftest": ("The self-test image", [[("build", ["bash", "tools/build.sh", "selftest"])]]),

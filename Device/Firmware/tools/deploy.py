@@ -34,12 +34,18 @@ CHIP = "ESP32-S3-PICO-1"
 NEW_BOARD = {"ports": ["/dev/cu.pretend"], "chip": CHIP, "flash": "8MB", "psram": "Embedded PSRAM 8MB (AP_3v3)", "mac": "02:00:00:00:00:01"}
 
 
+# The ready-made download (tools/download.py) has finished images and no source. Nothing can be built there, and it leaves out the
+# development image, so the steps name other ways on.
+DOWNLOAD = not (ROOT / "CMakeLists.txt").exists()
+
+
 class Stop(Exception):
     """Ends the step. The text says what happened and what to do."""
 
 
 def say(text):
-    print(text, flush=True)
+    # In a download, a file that a Mac marked as coming from the internet runs more reliably through python3.
+    print(re.sub(r"(?<!python3 )tools/deploy\.py", "python3 tools/deploy.py", text) if DOWNLOAD else text, flush=True)
 
 
 def digest(path):
@@ -253,22 +259,22 @@ IMAGES = ROOT                                      # a rehearsal may use stand-i
 def image(kind):
     """Files of a build and where they go; refuses anything that is not exactly what the build made for this board."""
     folder = IMAGES / f"build-{kind}"
-    build = f"tools/build.sh {kind}"
+    build = "Unpack the download again." if DOWNLOAD else f"Run: tools/build.sh {kind}"
     try:
         kit = json.loads((folder / "kit.json").read_text())
     except (OSError, ValueError):
-        raise Stop(f"There is no finished {kind} image. Run: {build}")
+        raise Stop(f"There is no finished {kind} image. {build}")
     if kit.get("kind") != kind or kit.get("chip") != "ESP32-S3" or kit.get("project") != "recorder":
-        raise Stop(f"build-{kind} holds an image of another kind or for another board. Run: {build}")
+        raise Stop(f"build-{kind} holds an image of another kind or for another board. {build}")
     out = []
     for f in kit["files"]:
         path = folder / f["file"]
         if not path.exists() or digest(path) != f["sha256"]:
-            raise Stop(f"{path.name} in build-{kind} is not the file the build made. Run: {build}")
+            raise Stop(f"{path.name} in build-{kind} is not the file the build made. {build}")
         if f["file"] == "recorder.bin":
             head = path.read_bytes()[:112]
             if head[0] != 0xE9 or struct.unpack_from("<H", head, 12)[0] != 9 or head[80:88] != b"recorder":
-                raise Stop(f"{path.name} is not an image of this project for the ESP32-S3. Run: {build}")
+                raise Stop(f"{path.name} is not an image of this project for the ESP32-S3. {build}")
         out.append((f["offset"], str(path)))
     return out
 
@@ -283,7 +289,7 @@ def check(board, args):
     mac = board.identify()
     security = board.esptool("get-security-info", what="Reading the protection of the board")
     for kind in ("selftest", "dev", "release"):      # better now than after the first installation
-        image(kind)
+        if not (DOWNLOAD and kind == "dev"): image(kind)
     if "Secure Boot: Disabled" not in security or "Flash Encryption: Disabled" not in security:
         raise Stop("This board only accepts signed or encrypted programs. I leave it alone. "
                    + WRONG)
@@ -372,7 +378,7 @@ def selftest(board, args):
                    "Repeat this step once. If it fails again, bring back the old firmware: tools/deploy.py restore")
     if done["card"] != "empty":
         raise Stop("All parts work. But the card in the Recorder holds files. STOP: take it out and keep it, insert an empty FAT32 card,\nthen repeat this step. Nothing was written to the card.")
-    say("\nAll parts work and the card is empty. You can continue. Next: tools/deploy.py install dev")
+    say("\nAll parts work and the card is empty. You can continue. Next: tools/deploy.py install " + ("release" if DOWNLOAD else "dev"))
 
 
 def need_selftest(board):
@@ -384,6 +390,8 @@ def need_selftest(board):
 
 
 def install(board, args):
+    if DOWNLOAD and args.kind != "release":
+        raise Stop("This download holds only the image for daily use. Run: tools/deploy.py install release")
     if args.kind not in ("dev", "release"):
         raise Stop("Say which image: tools/deploy.py install dev, or later: tools/deploy.py install release")
     board.identify()
@@ -393,6 +401,7 @@ def install(board, args):
         image("release")
         passed = state.get("verified") and source("release") != "unknown" and source("release") == state.get("verifiedSource")
         say("This version passed the checks on a Recorder." if passed else
+            "The page you downloaded this from says whether this version was checked on a Recorder." if DOWNLOAD else
             "This version was not checked on a Recorder, only on the computer. To check one: tools/deploy.py install dev, then verify.")
     say("Notes and other files on the card stay as they are.")
     board.install(args.kind)
@@ -446,6 +455,8 @@ def long_check_advised(root=ROOT):
 
 
 def verify(board, args):
+    if DOWNLOAD:
+        raise Stop("The checks need the development image, which is not in this download. See docs/GUIDE.md of the project.")
     import device_checks
     board.identify()
     state = board.state()
@@ -530,7 +541,8 @@ def main():
         return 1
     missing = [n for n in ("serial", "esptool") if importlib.util.find_spec(n) is None]
     if missing:
-        say(f"STOPPED. This Python lacks {' and '.join(missing)}, which come with ESP-IDF. Nothing was opened.\n"
+        say(f"STOPPED. This Python lacks {' and '.join(missing)}. Nothing was opened.\nRun the two setup commands of INSTALL.md in this window, then repeat the step." if DOWNLOAD else
+            f"STOPPED. This Python lacks {' and '.join(missing)}, which come with ESP-IDF. Nothing was opened.\n"
             "Run in this window, then repeat the step:  . ~/esp-idf-6.1.1/export.sh   (docs/GUIDE.md, chapter 2)")
         return 1
     world = Pretend(args.rehearse) if args.rehearse else Real()

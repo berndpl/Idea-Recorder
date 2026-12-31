@@ -108,14 +108,19 @@ def staged(words, rules):
     return len(names)
 
 
+def private_words(file=None):
+    """The names of this computer and its user, and the owner's private list."""
+    words = {getpass.getuser(), socket.gethostname().split(".")[0]}
+    kept = ROOT.parent.parent / ".local/private-words.txt"
+    for f in [file] if file else [kept] if kept.exists() else []: words |= {w.strip() for w in open(f) if w.strip()}
+    return [w.encode() for w in words if len(w) > 3 and w.lower() not in ("root", "localhost", "recorder", "user", "admin")]
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("builds", nargs="*"), a.add_argument("--words"), a.add_argument("--staged", action="store_true"), a.add_argument("--message")
     a = a.parse_args()
-    words = {getpass.getuser(), socket.gethostname().split(".")[0]}
-    kept = ROOT.parent.parent / ".local/private-words.txt"
-    for f in [a.words] if a.words else [kept] if kept.exists() else []: words |= {w.strip() for w in open(f) if w.strip()}
-    words = [w.encode() for w in words if len(w) > 3 and w.lower() not in ("root", "localhost", "recorder", "user", "admin")]
+    words = private_words(a.words)
     both = {**SECRETS, **PERSONAL}
     if a.staged or a.message:
         if a.staged: staged(words, both)

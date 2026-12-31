@@ -1,7 +1,8 @@
 # Idea Recorder
 
 **A pocket recorder for spoken ideas, with an e-paper screen and two buttons.**
-[Try it in your browser](https://plontsch.de/Idea-Recorder/simulator.html).
+[Try it in your browser](https://plontsch.de/Idea-Recorder/simulator.html) ·
+[Download the Mac app](https://github.com/berndpl/Idea-Recorder/releases/latest/download/Ideas-mac.zip)
 
 <img src="docs/images/device.jpg" width="800" alt="The Recorder in a hand: a small purple case with a red and a yellow button at the side, and the list of notes on its screen">
 
@@ -61,7 +62,10 @@ From an open note, you can move on with the idea:
 | **Work on a text or a meeting** | ChatGPT |
 | **Take it elsewhere** | The clipboard |
 
-**Build it:** open `Apps/Ideas/Ideas.xcodeproj` in Xcode, choose your signing team and run. It needs macOS 26.
+**[Download Ideas for the Mac](https://github.com/berndpl/Idea-Recorder/releases/latest/download/Ideas-mac.zip)**, notarized by Apple. It needs macOS 26 and a
+Recorder to bring in notes. Unpack it, drag Ideas into your Applications folder and open it.
+
+**Or build it:** open `Apps/Ideas/Ideas.xcodeproj` in Xcode, choose your signing team and run.
 [More about the app](Apps/Ideas/PRD.md)
 
 ## The Recorder

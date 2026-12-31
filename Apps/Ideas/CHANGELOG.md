@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.2 (build 9), 2026-12-31
 
-First public version, for the Mac.
+First public download, for the Mac. What Ideas does:
 
 - Sync notes, audio and screenshots from the Recorder over Wi-Fi, or over Bluetooth on the go.
 - On the Mac: with the Recorder on the USB cable, click Connect… to pair and set up Wi-Fi without holding its buttons.
