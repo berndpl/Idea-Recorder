@@ -4,7 +4,7 @@
 # The order matters: the rail inside the back is cut to fit the finished front. All of it takes about four minutes.
 set -e
 cd "${0:A:h}"; mkdir -p build; cp source/* build/; cd build
-m=clean-skin-print-firm-fit
+m=clean-skin-print-sd-deep
 make() { openscad --backend=manifold -D "print_part=\"$1\"" "${@:3}" -o "$2" $m.scad }
 make front-assembled $m-front-assembled.stl --export-format binstl
 make none $m-rail.off -D make_rail=true

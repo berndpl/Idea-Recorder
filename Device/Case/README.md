@@ -18,7 +18,7 @@ If the front does not go on, lightly sand the outside of the rail in the back.
 ## Change it
 
 The design is in [`source/`](source), for [OpenSCAD](https://openscad.org). It grew step by step, and each file builds on earlier ones;
-the last step is `clean-skin-print-firm-fit.scad`. `./build.sh` makes the parts as STL files in `build/`.
+the last step is `clean-skin-print-sd-deep.scad`. `./build.sh` makes the parts as STL files in `build/`.
 
 `recorder-case.3mf` and `parts.png` are made from the source. They are kept here so that printing needs no OpenSCAD.
 
@@ -39,4 +39,5 @@ their shape unchanged and only moved. These were changed or added:
 - Snaps in the corners and a rail inside the back that hold the halves together, instead of the original catches
 - Larger keys that stay in place, and solid seats for the board
 - A strap slot, microphone holes, a thin window for the light, and room for the memory card and the speaker
+- A front cut clear of the whole board, so it closes fully at the USB-C end
 - All parts print without supports
