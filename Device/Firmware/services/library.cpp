@@ -138,6 +138,13 @@ class LibraryImpl final : public Library {
 
   CardState open() override;
   void close() override { Lock l(*lock_); shut(); }
+  bool closeForDiskMode() override {
+    Lock l(*lock_);
+    if (tape_ || writers_ || !held_.empty()) return false;
+    shut();
+    diskMode_ = true;
+    return true;
+  }
   CardState state() override { return state_; }
   uint32_t count() override { Lock l(*lock_); return usable() ? count_ - uint32_t(hidden_.size()) : 0; }
   uint32_t revision() override { return revision_; }
@@ -269,7 +276,7 @@ class LibraryImpl final : public Library {
   Tape* tape_ = nullptr;                             // the recording in progress
   FIL file_{}, rows_{};
   uint32_t rowsFolder_ = UINT32_MAX;
-  bool trash_ = false, unsure_ = false;
+  bool trash_ = false, unsure_ = false, diskMode_ = false;
   uint32_t nextTemp_ = 0;
   int writers_ = 0;                                  // long texts being written, piece by piece
 };
@@ -560,6 +567,7 @@ void LibraryImpl::shut() {
 CardState LibraryImpl::open() {
   {
     Lock l(*lock_);
+    if (diskMode_) return CardState::Missing;
     shut();
     const CardState s = stage_ ? openLocked() : CardState::Missing;
     if (s == CardState::Missing || s == CardState::Foreign || disk_.gone()) {

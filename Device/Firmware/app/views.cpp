@@ -262,6 +262,7 @@ void Application::view(ui::Chrome& chrome, ui::Body& body) {
     case Place::Sheet: {
       ui::List list;
       facts_.battery = battery_.known() ? battery_.percent() : -1;
+      facts_.demo = library_->demo();
       facts_.network = net_.up ? net_.network : !net_.saved ? str(S::NoWifiSaved, l) : net_.joining ? str(wasUp_ ? S::Reconnecting : S::Connecting, l)
                        : netProblem_ ? std::string(tr(netProblem_.word, l)) : str(S::Offline, l);
       facts_.brief = net_.up || net_.saved ? std::string() : l == model::Language::German ? ui::cased("Keins", s_) : ui::cased("No Wi-Fi", s_);
@@ -394,6 +395,7 @@ void Application::view(ui::Chrome& chrome, ui::Body& body) {
           if (!net_.name.empty() && net_.trouble != Trouble::Invalid) m.body.insert(m.body.begin(), net_.name);
           break;
       }
+      if (board_.supportsDiskMode() && board_.power().read().computer) m.footer = str(S::DiskModeHint, l);
       chrome.title = ui::label(S::Connect, s_), chrome.select = Select::Back;
       body = std::move(m);
       return;

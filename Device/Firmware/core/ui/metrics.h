@@ -87,5 +87,12 @@ inline gfx::Rect inside(gfx::Rect r) {
 // Text in Barlow, wrapped; returns the baseline after the last line.
 int paragraph(gfx::Canvas& c, int x, int end, int baseline, int step, int last, std::string_view s, const font::Face& f,
               bool middle = false, gfx::Ink ink = gfx::Ink::Black);
+// In a string, this byte stands for the Switch button. It is drawn as a small tall pill, the shape of the button's hint.
+constexpr char kSwitch = '\x01';
+int switchWidth(std::string_view s, const font::Face& f);
+// The face for a hint with the pill: the page's own, or Barlow Medium where that is too wide for one line.
+const font::Face& hintFace(std::string_view s, const font::Face& f, int room);
+// One line with the pill in place of kSwitch; returns where it ends.
+int switchText(gfx::Canvas& c, int x, int baseline, std::string_view s, const font::Face& f, gfx::Ink ink);
 
 }  // namespace ui

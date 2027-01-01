@@ -260,7 +260,7 @@ TEST(AC_PRV_5_reset_erases_what_older_versions_kept) {
   withCard(k, [&](services::Library& l) { for (const char* name : kOld) CHECK(l.saveBlob(name, "invented contents")); });
   k.d.store_.values["place"] = "52.52\n13.41\nHarbour", k.d.store_.values["dashboard"] = "house.local\n8080", k.d.store_.values["rest"] = "60 60 2";
   CHECK(k.on());
-  k.d.run(3000), openSettings(k), rows(k, 10), k.select(), k.d.run(1000), rows(k, 3), k.select(), k.d.run(1000);
+  k.d.run(3000), openSettings(k), rows(k, 10), k.select(), k.d.run(1000), rows(k, 4), k.select(), k.d.run(1000);
   rows(k, 1), k.select(), k.d.run(1000), k.select();
   CHECK(k.d.until([&] { return k.d.starts >= 2; }, 30000));
   k.d.run(8000);
@@ -564,4 +564,70 @@ TEST(REQ_BTN_2_new_recorder_starts_turned) {
   CHECK_EQ(k.value("position"), 0);                  // from Record to the newest note
   if (std::getenv("SHOW")) kit::savePicture(k.glass(), std::string(std::getenv("SHOW")) + "/new.png");
   CHECK(k.d.store_.values.count("settings") == 0);   // looking around stores nothing
+}
+
+// Demo shows invented notes for a video, keeps a recording made meanwhile off the card, refuses Reset, and gives the owner's
+// notes back when switched off.
+TEST(demo_replaces_the_notes_until_switched_off) {
+  Kit k(3);
+  CHECK(k.on());
+  CHECK_EQ(k.value("notes"), 3);
+  const auto privacy = [&] { k.d.run(1000), openSettings(k), rows(k, 10), k.select(), k.d.run(1000), rows(k, 3); };
+  privacy(), k.select(), k.d.run(1000);
+  rows(k, 1), k.select(), k.d.run(1000);             // Reset is refused in Demo
+  CHECK_EQ(k.value("place"), 7);
+  k.other(600), k.d.run(1500);                        // Home, at Record
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 8);
+  k.select(), k.d.run(2500), k.select();
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 9);
+  privacy(), k.select(), k.d.run(1000);
+  k.other(600), k.d.run(1500);
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 3);
+}
+
+// Demo lasts through sleep, to film that too; a restart gives the owner's notes back.
+TEST(demo_lasts_through_sleep_and_restarts_until_switched_off) {
+  Kit k(3);
+  CHECK(k.on());
+  k.d.run(1000), openSettings(k), rows(k, 10), k.select(), k.d.run(1000), rows(k, 3), k.select(), k.d.run(1000);
+  k.other(600), k.d.run(1500);
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 8);
+  k.select(), k.d.run(2500), k.select();             // a recording in Demo, kept through sleep
+  CHECK(k.settle());
+  k.d.run(5000), k.other(), k.d.run(600), k.select(), k.d.run(1500);   // its menu: Back, Play, Delete
+  k.other(), k.d.run(600), k.other(), k.d.run(600), k.select(), k.d.run(500);
+  CHECK_EQ(k.value("undo"), 1);                      // and so is what was deleted
+  k.d.run(4000);
+  k.other(600), k.d.run(1500), k.select(), k.d.run(2500), k.select();
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 9);
+  for (int nap = 0; nap < 2; nap++) {
+    CHECK(k.d.until([&] { return k.d.asleep(); }, 200000));
+    k.d.press(true), k.d.run(4000);
+    CHECK(k.settle());
+    CHECK(k.d.awake());
+    CHECK_EQ(k.value("notes"), 9);
+  }
+  std::string sound;
+  const auto played = heard(k);
+  k.other(600), k.d.run(1500), k.other(), k.d.run(600), k.select(), k.d.run(1500), k.select(), k.d.run(4000);
+  CHECK(heard(k) > played);                          // the newest Demo recording still plays
+  k.d.restartNow(), k.d.run(4000);                   // a restart keeps Demo as it was
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 9);
+  k.d.run(1000), openSettings(k), rows(k, 10), k.select(), k.d.run(1000), rows(k, 3), k.select(), k.d.run(1000);
+  k.other(600), k.d.run(1500);                        // switched off: the owner's notes
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 3);
+  k.d.restartNow(), k.d.run(4000);                   // and they stay after a restart
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 3);
+  k.d.run(1000), openSettings(k), rows(k, 10), k.select(), k.d.run(1000), rows(k, 3), k.select(), k.d.run(1000);
+  k.other(600), k.d.run(1500);                        // on again: fresh invented notes, nothing kept from before
+  CHECK(k.settle());
+  CHECK_EQ(k.value("notes"), 8);
 }

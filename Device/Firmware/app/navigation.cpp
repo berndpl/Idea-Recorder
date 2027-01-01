@@ -83,6 +83,10 @@ void Application::gesture(const input::Gesture& g) {
   if (where == Place::Connect) {
     if (isSelect) leaveConnect(), recognizer_.absorb(g.button);
     else if (g.kind == Kind::Hold) switchHeld_ = g.edge;
+    else if (g.kind == Kind::Press && board_.supportsDiskMode() && board_.power().read().computer) {
+      if (working_ || !library_->closeForDiskMode()) say(std::string(tr(S::Busy, s_.language)));
+      else board_.restartInDiskMode(s_.language == model::Language::German, uint8_t(s_.orientation));
+    }
     return;
   }
   if (where == Place::Radio) {
@@ -392,8 +396,10 @@ void Application::deleteNow() {
   const uint32_t number = undo_.number;
   if (!undo_.deleting) {
     undo_.deleting = true, undo_.until = now(), dirty_ = true, rowsPage_ = -1;
-    compact_.forget(number);
-    online_.forget(number);                          // stops its transcription, which holds the audio (REQ-DEL-2)
+    if (!library_->demo()) {
+      compact_.forget(number);
+      online_.forget(number);                        // stops its transcription, which holds the audio (REQ-DEL-2)
+    }
     position_ = std::min(undo_.position, int(library_->count()) - 1);
     if (busyNote_ == number) busyNote_ = 0;
   }
@@ -481,7 +487,18 @@ void Application::settingsAction(Item item) {
       cue(Step::Forward);
       rest(true);
       return;
+    case Item::Demo: {
+      const bool on = !library_->demo();
+      cue(Step::Forward);
+      library_->setDemo(on, utc());
+      if (on) board_.store().set("demo", "1");
+      else board_.store().remove("demo");
+      board_.log(on ? "[Demo] on" : "[Demo] off");
+      facts_.demo = on, rowsPage_ = -1, dirty_ = true;
+      return say(std::string(tr(on ? S::DemoOn : S::DemoOff, s_.language)));
+    }
     case Item::Reset:
+      if (library_->demo()) return say(std::string(tr(S::DemoFirst, s_.language)));
       cue(Step::Forward);
       place_ = Place::Reset, focus_ = -1, dirty_ = true;
       return;

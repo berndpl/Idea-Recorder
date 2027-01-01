@@ -62,6 +62,20 @@ sim::Image nearlyFull(uint64_t bytes) {
 }
 }  // namespace
 
+TEST(USB_disk_handoff_waits_for_an_open_reader_and_prevents_reattaching) {
+  Rig r(sim::formatFat32());
+  const auto number = r.note();
+  CHECK(number > 0);
+  auto reader = r.l->read(number, Part::Audio);
+  CHECK(reader != nullptr);
+  CHECK(!r.l->closeForDiskMode());
+  CHECK_EQ(r.l->state(), CardState::Ready);
+  reader.reset();
+  CHECK(r.l->closeForDiskMode());
+  CHECK_EQ(r.l->open(), CardState::Missing);
+  CHECK(!r.l->record(r.b.now));
+}
+
 // ---- Recording ------------------------------------------------------------------------------
 TEST(AC_REC_7_space_needed_to_start) {
   for (uint64_t kb : {9000u, 9990u, 10000u, 11000u}) {

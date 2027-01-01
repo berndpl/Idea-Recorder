@@ -153,6 +153,17 @@ final class SimulatedLink: NoteTransport {
         let keyRefused = await m.saveOpenAIKey("sk-invented-QWXZKVJP-9876543210-wxyz", on: a.name, at: b.address)
         check(keyRefused != nil && b("holds sk-invented-QWXZKVJP-9876543210-wxyz") == "no", "an API key for A doesn't reach B")
 
+        print("== One API key for all Recorders")
+        let shared = "sk-invented-SHARED-1234567890-abcd"
+        let keySaved = await m.saveOpenAIKey(shared, on: a.name, at: a.address)
+        check(keySaved == nil && a("holds \(shared)") == "yes" && b("holds \(shared)") == "no", "the key is saved on A only: \(keySaved ?? "")")
+        await m.refreshDevice(b.name, from: b.address)
+        check(b("holds \(shared)") == "yes" && m.book[b.name]?.device?.openai?.hint == "abcd", "B gets the same key once Ideas reads it")
+        await m.removeOpenAIKey(on: b.name, at: b.address)
+        await m.refreshDevice(b.name, from: b.address)
+        check(b("holds \(shared)") == "no" && m.book[b.name]?.device?.openai?.configured == false, "removed on B, it doesn't come back")
+        check(a("holds \(shared)") == "yes", "A keeps its key")
+
         print("== Deleting")
         m.markForDeletion(m.notes(of: a.name).first { $0.number == 2 }!.id)
         check(m.pendingDeletions(of: a.name) == 1 && m.pendingDeletions(of: b.name) == 0, "the deletion waits for A only")

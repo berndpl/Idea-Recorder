@@ -452,7 +452,7 @@ struct RecorderDetailView: View {
     private var apiKey: some View {
         let key = device?.openai
         let title = Text("OpenAI API Key")
-            .help("Transcription, titles, formatting and reflections on the Recorder run on this key.")
+            .help("Transcription, titles, formatting and reflections on the Recorder run on this key. Ideas gives the key you add here to all your Recorders.")
         return ViewThatFits(in: .horizontal) {
             // One line: title and status leading, the key and its actions trailing.
             HStack(spacing: 8) {
@@ -479,7 +479,7 @@ struct RecorderDetailView: View {
         .confirmationDialog("Remove the API key?", isPresented: $removingKey) {
             Button("Remove", role: .destructive) { removeAPIKey?() }
         } message: {
-            Text("The Recorder can't transcribe or write titles until you add a key again.")
+            Text("The Recorder can't transcribe or write titles until you add a key again. Other Recorders keep theirs, but Ideas no longer gives it to new ones.")
         }
     }
 

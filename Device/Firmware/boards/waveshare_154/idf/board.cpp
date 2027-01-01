@@ -22,6 +22,8 @@ class ReferenceBoard final : public platform::Board {
   platform::Light& light() override { return w154::light(); }
   platform::Audio& audio() override { return w154::audio(); }
   platform::Card& card() override { return w154::card(); }
+  bool supportsDiskMode() const override { return true; }
+  void restartInDiskMode(bool german, uint8_t turn) override { w154::restartInDiskMode(german, turn); }
   platform::Store& store() override { return w154::store(); }
   platform::Power& power() override { return w154::power(); }
   platform::Wifi& wifi() override { return w154::wifi(); }

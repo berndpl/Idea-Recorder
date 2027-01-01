@@ -17,7 +17,7 @@ std::vector<Item> items(Sheet sheet, const Settings& s) {
     case Sheet::Text: return {Item::Font, Item::Size, Item::Margin, Item::Capitals};
     case Sheet::Layout: return {Item::Navigation, Item::Orientation, Item::Ring, Item::Home};
     case Sheet::Sound: return {Item::Volume, Item::Keys, Item::Theme, Item::RecordingSounds};
-    case Sheet::Privacy: return {Item::Online, Item::WifiSync, Item::Reset};
+    case Sheet::Privacy: return {Item::Online, Item::WifiSync, Item::Demo, Item::Reset};
     case Sheet::Sleep: break;
   }
   if (s.home == Home::Hero) return {Item::SleepAfter, Item::SleepNow};
@@ -33,7 +33,7 @@ ui::Row row(Item item, const Settings& s, const Facts& f) {
   static const S labels[] = {S::Text, S::Layout, S::Radio, S::Sound, S::Battery, S::Storage, S::Sleep, S::Connect, S::Privacy,
                              S::DeleteAll, S::Font, S::Size, S::Margin, S::Capitals, S::Navigation, S::Orientation, S::Ring, S::Home,
                              S::Volume, S::Keys, S::Theme, S::RecordingSounds, S::Style, S::TopicText,
-                             S::SleepAfter, S::SleepNow, S::Online, S::WifiSync, S::Reset};
+                             S::SleepAfter, S::SleepNow, S::Online, S::WifiSync, S::Reset, S::Demo};
   static const S sizes[] = {S::Medium, S::Large}, margins[] = {S::Normal, S::Small, S::None}, navs[] = {S::Top, S::Right, S::Left},
                  turns[] = {S::Portrait, S::Landscape, S::Down}, homes[] = {S::List, S::Hero},
                  themes[] = {S::Pluck, S::Click, S::Soft},
@@ -87,6 +87,7 @@ ui::Row row(Item item, const Settings& s, const Facts& f) {
     }
     case Item::Online: r.value = onOff(s.consent == Consent::Yes); break;
     case Item::WifiSync: r.value = onOff(s.wifiSync); break;
+    case Item::Demo: r.value = onOff(f.demo); break;
     case Item::Radio:
     case Item::Sleep:
     case Item::Privacy:

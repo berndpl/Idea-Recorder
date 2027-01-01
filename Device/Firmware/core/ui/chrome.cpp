@@ -301,8 +301,50 @@ void drawNotice(Canvas& c, const Context& ctx, const Metrics& m, const Chrome& c
   }
 }
 
+namespace {
+int pillWidth(const font::Face& f) { return std::max(8, f.cap * 3 / 5 + 2); }
+}  // namespace
+
+int switchWidth(std::string_view s, const font::Face& f) {
+  int w = 0;
+  for (size_t at = 0;;) {
+    const size_t mark = s.find(kSwitch, at);
+    w += text::width(s.substr(at, mark - at), f);
+    if (mark == std::string_view::npos) return w;
+    w += pillWidth(f), at = mark + 1;
+  }
+}
+
+const font::Face& hintFace(std::string_view s, const font::Face& f, int room) {
+  return switchWidth(s, f) <= room ? f : font::barlow_m;
+}
+
+int switchText(Canvas& c, int x, int baseline, std::string_view s, const font::Face& f, Ink ink) {
+  for (size_t at = 0;;) {
+    const size_t mark = s.find(kSwitch, at);
+    const std::string_view part = s.substr(at, mark - at);
+    const size_t from = std::min(part.find_first_not_of(' '), part.size()), to = part.find_last_not_of(' ') + 1;
+    if (from < to) c.text(x + text::width(part.substr(0, from), f), baseline, part.substr(from, to - from), f, ink);
+    x += text::width(part, f);
+    if (mark == std::string_view::npos) return x;
+    // An outline with rounded ends, as tall as a capital and a little more. Solid even beside grey words: it is a button.
+    const Ink pen = ink == Ink::LightBlack ? Ink::Black : ink == Ink::LightWhite ? Ink::White : ink;
+    const int w = pillWidth(f) - 2, x1 = x + 1 + w - 1, top = baseline - f.cap - 1, bottom = baseline + 1;
+    x += 1;
+    c.line(x, top + 2, x, bottom - 2, pen), c.line(x1, top + 2, x1, bottom - 2, pen);
+    c.line(x + 2, top, x1 - 2, top, pen), c.line(x + 2, bottom, x1 - 2, bottom, pen);
+    c.line(x + 1, top + 1, x + 1, top + 1, pen), c.line(x1 - 1, top + 1, x1 - 1, top + 1, pen);
+    c.line(x + 1, bottom - 1, x + 1, bottom - 1, pen), c.line(x1 - 1, bottom - 1, x1 - 1, bottom - 1, pen);
+    x += w + 1, at = mark + 1;
+  }
+}
+
 int paragraph(Canvas& c, int x, int end, int baseline, int step, int last, std::string_view s, const font::Face& f,
               bool mid, Ink ink) {
+  if (s.find(kSwitch) != std::string_view::npos && !mid) {   // these are short: one line
+    if (baseline <= last) switchText(c, x, baseline, s, hintFace(s, f, end - x), ink);
+    return baseline + step;
+  }
   const auto lines = text::wrap(s, f, end - x);
   for (size_t i = 0; i < lines.size(); i++) {
     if (baseline > last) break;

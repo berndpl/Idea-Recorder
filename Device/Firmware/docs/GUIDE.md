@@ -70,6 +70,7 @@ Git holds only what cannot be recreated. Everything else is downloaded or built,
 | ESP-IDF with compiler, CMake and Ninja | this chapter: v6.1.1 | the commands above, about 5 GB |
 | Python packages | `tools/python-packages.txt` | the command at its top |
 | `espressif/mdns` | `firmware/idf_component.yml`, `dependencies.lock` | fetched by the first build |
+| `espressif/esp_tinyusb` 3.0.1, including TinyUSB | `firmware/idf_component.yml`, `dependencies.lock` | fetched from the Espressif Component Registry by the first build |
 | MP3 encoder, optional | `firmware/mp3_encoder.pin` | [the MP3 chapter](#optional-smaller-audio-files-with-mp3) |
 | Firmware images, `build-*/` | | `tools/build.sh release`, `dev` or `selftest` |
 | Simulator and test programs, `build-host/` | | `tools/sim.sh`, `tools/validate.py test` |
@@ -153,6 +154,10 @@ Also good to know:
 - A recording under 2 seconds, or without any sound, is thrown away. The longest is 60 minutes.
 
 ## 7. Pairing, networks and time
+
+**USB Disk.** Connect a USB data cable, open **Connect** in Settings, and press Switch while the bottom line shows a pill (the Switch button) with **USB Disk**. The Recorder restarts and gives the computer exclusive, writable access to the entire SD card. Recording and sync stop, and the USB console is unavailable in this mode. Changes to the disk can remove or damage notes. Eject the disk on the computer, then hold the lower button for a second and let go to restart normally. The USB Disk screen keeps the Recorder's orientation. USB Disk is off after an ordinary restart.
+
+**Demo.** To film the Recorder without showing your notes, turn on **Demo** in Settings → Privacy. Home then shows eight invented notes: some processed, with titles, topics and categories, and some without any processing. Nothing on the card changes. Recordings made in Demo play back, are not added to your notes, and are not synced or processed. Reset is refused while Demo is on. Demo stays on, as you left it, until you switch it off: through sleep, so sleeping and waking can be filmed too, and through a restart. Deleted notes stay deleted, and recordings stay, the newest one with its sound. They are kept in two private files on the card. Turn Demo off, and your own notes are back; the next Demo starts fresh.
 
 - **A new phone or computer can pair only while Connect is open.** Devices that were paired before sync at any time.
 - **On a Mac's USB cable**, Ideas can open Connect for you. It closes when setup is done, after 5 minutes, or when you press

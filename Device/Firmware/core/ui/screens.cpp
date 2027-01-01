@@ -245,7 +245,8 @@ void settingsRow(Canvas& c, const Context& ctx, const Metrics& m, const Home& h,
   if (on) c.box(r, Fill::Black, Corner::Medium);
   const int step = m.cap + 7, a = r.y + (r.h - step + m.cap) / 2, width = m.textEnd - m.text;
   c.text(m.text, a, text::fit(tr(S::Settings, ctx.settings.language), *m.body, width), *m.body, solid(on));
-  c.text(m.text, a + step, text::fit(tr(S::HoldSwitch, ctx.settings.language), *m.body, width), *m.body, light(on));
+  const std::string_view hint = tr(S::HoldSwitch, ctx.settings.language);
+  switchText(c, m.text, a + step, hint, hintFace(hint, *m.body, width), light(on));
 }
 
 // Before the first recording: a dot whose rings dissolve outwards, in the middle of the free space. No words: Record is focused above.
@@ -462,7 +463,13 @@ void body(Canvas& c, const Context&, const Metrics& m, const Chrome&, const Card
 // Notices and explanations always use Barlow (spec 3.6), so that a page holds the whole text in every font.
 void body(Canvas& c, const Context&, const Metrics& m, const Chrome&, const Message& p) {
   // A question must show every word beside its answers. Only one that is too long for Large is set in Medium.
-  const int last = m.top ? 192 : m.y1, rows = int(p.choices.size()) * m.pitch();
+  const int foot = p.footer.empty() ? 0 : m.cap + 14;  // the line, the air and one row of text
+  const int last = (m.top ? 192 : m.y1) - foot, rows = int(p.choices.size()) * m.pitch();
+  if (foot) {
+    const int baseline = m.y1 - 4;
+    c.hline(m.text, m.textEnd, baseline - m.cap - 8, 2);
+    switchText(c, m.text, baseline, p.footer, hintFace(p.footer, *m.body, m.textEnd - m.text), Ink::LightBlack);
+  }
   bool large = m.large;
   if (large && rows) {
     int need = m.y0 + 4 + font::title_l.cap + int(text::wrap(p.title, font::title_l, m.readEnd - m.read).size()) * (font::title_l.cap + 8);
@@ -478,7 +485,7 @@ void body(Canvas& c, const Context&, const Metrics& m, const Chrome&, const Mess
   y += 2 + f.cap - t.cap;
   for (const std::string& s : p.body) y = paragraph(c, m.read, m.readEnd, y, step, last - rows, s, f, p.centered) + 5;
   if (p.choices.empty()) return;
-  int top = (m.top ? 195 : m.y1) - rows;                              // choices stay at the bottom, where the eye ends
+  int top = (m.top ? 195 : m.y1) - foot - rows;                           // choices stay at the bottom, where the eye ends
   if (y - f.cap + 4 < top - 20) top = y - f.cap + 6;
   for (size_t i = 0; i < p.choices.size(); i++, top += m.pitch()) {
     const bool on = int(i) == p.focus;

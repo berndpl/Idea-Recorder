@@ -7,6 +7,29 @@
 
 #define FFCONF_DEF 80386
 
+/* The USB stack also links ESP-IDF's FatFs, with a different configuration. */
+#define f_close recorder_f_close
+#define f_closedir recorder_f_closedir
+#define f_expand recorder_f_expand
+#define f_getfree recorder_f_getfree
+#define f_lseek recorder_f_lseek
+#define f_mkdir recorder_f_mkdir
+#define f_mount recorder_f_mount
+#define f_open recorder_f_open
+#define f_opendir recorder_f_opendir
+#define f_read recorder_f_read
+#define f_readdir recorder_f_readdir
+#define f_rename recorder_f_rename
+#define f_stat recorder_f_stat
+#define f_sync recorder_f_sync
+#define f_truncate recorder_f_truncate
+#define f_unlink recorder_f_unlink
+#define f_write recorder_f_write
+#define ff_oem2uni recorder_ff_oem2uni
+#define ff_uni2oem recorder_ff_uni2oem
+#define ff_wtoupper recorder_ff_wtoupper
+#define get_fattime recorder_get_fattime
+
 #define FF_FS_READONLY 0
 #define FF_FS_MINIMIZE 0
 #define FF_USE_FIND 0

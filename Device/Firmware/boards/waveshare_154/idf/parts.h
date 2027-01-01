@@ -32,6 +32,9 @@ bool beginAudio();                          // false: the codec does not answer
 void endAudio();
 
 platform::Card& card();
+bool diskModeRequested();
+[[noreturn]] void restartInDiskMode(bool german, uint8_t turn);
+void runRequestedDiskMode(platform::Board& board);
 platform::Store& store();
 bool beginStore();
 

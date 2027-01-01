@@ -83,14 +83,20 @@ final class NotesModel: NSObject, AVAudioPlayerDelegate {
     private var announceAction: Set<UUID> = []
     /// The note whose reflection is playing.
     private(set) var playingReflection: UUID?
+    /// The one OpenAI key for all Recorders.
+    private let sharedKey: SharedAPIKey
+    /// Per Recorder, the last four characters of the shared key offered to it since launch: each key once.
+    private var keyOffered: [String: String] = [:]
 
     override convenience init() {
-        self.init(folder: .applicationSupportDirectory.appending(component: "Ideas"), defaults: .standard, processes: true)
+        self.init(folder: .applicationSupportDirectory.appending(component: "Ideas"), defaults: .standard, processes: true,
+                  sharedKey: .keychain)
     }
 
-    init(folder: URL, defaults: UserDefaults, processes: Bool) {
+    init(folder: URL, defaults: UserDefaults, processes: Bool, sharedKey: SharedAPIKey = .inMemory()) {
         library = NoteLibrary(folder: folder)
         self.processes = processes
+        self.sharedKey = sharedKey
         super.init()
         do {
             notes = try library.load()
@@ -849,6 +855,20 @@ final class NotesModel: NSObject, AVAudioPlayerDelegate {
             fresh.reflection = .init(perspective: picked)
         }
         updateBook(recorder) { $0.device = fresh; $0.deviceRead = read }
+        await shareKey(with: recorder, device: fresh, client: client)
+    }
+
+    /// A Recorder without the key entered in Ideas, or with another one, gets it: one key for all.
+    private func shareKey(with recorder: String, device: RecorderDevice, client: RecorderClient) async {
+        guard let key = sharedKey.read(), let current = device.openai else { return }   // nil: firmware without keys
+        let hint = SharedAPIKey.hint(of: key)
+        guard !current.configured || current.hint != hint, keyOffered[recorder] != hint else { return }
+        keyOffered[recorder] = hint
+        do {
+            try await client.verify(is: recorder)
+            try await client.saveOpenAIKey(key)
+        } catch { return }
+        await refreshDevice(recorder, with: client)
     }
 
     /// Saves the station on the Recorder, then rereads its details.
@@ -881,6 +901,7 @@ final class NotesModel: NSObject, AVAudioPlayerDelegate {
         do {
             let client = try await self.client(for: recorder, at: address)
             try await client.saveOpenAIKey(key)
+            sharedKey.write(key)                          // before the reread, which would hand out the old one
             await refreshDevice(recorder, with: client)
             // Show straight away whether the new key works.
             try? await client.checkOpenAIKey()
@@ -915,6 +936,7 @@ final class NotesModel: NSObject, AVAudioPlayerDelegate {
         do {
             let client = try await self.client(for: recorder, at: address)
             try await client.removeOpenAIKey()
+            sharedKey.remove()                            // or the next reread would bring it back
             await refreshDevice(recorder, with: client)
         } catch {
             errorMessage = "Couldn't remove the API key: \(error.localizedDescription)"

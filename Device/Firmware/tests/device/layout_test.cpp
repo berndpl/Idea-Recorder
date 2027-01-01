@@ -298,8 +298,12 @@ TEST(settings_hint_stays_visible_when_a_note_is_selected) {
     for (int focus : {0, 1}) {
       h.focus = focus;
       const auto lines = show(s, h, "");
-      const auto hint = ui::tr(ui::S::HoldSwitch, s.language);
-      if (lines.empty() || !shortOf(lines.back().is, std::string(hint))) wrong("missing Settings hint");
+      std::string hint(ui::tr(ui::S::HoldSwitch, s.language));       // the last words; the pill between is no text
+      if (hint.back() != ui::kSwitch) hint = hint.substr(hint.rfind(ui::kSwitch) + 1);
+      std::erase(hint, ui::kSwitch);
+      while (!hint.empty() && hint.back() == ' ') hint.pop_back();
+      while (!hint.empty() && hint.front() == ' ') hint.erase(0, 1);
+      if (lines.empty() || !shortOf(lines.back().is, hint)) wrong("missing Settings hint");
     }
   });
   CHECK_EQ(bad, 0);
@@ -689,4 +693,16 @@ TEST(a_drawing_shows_the_dynamics_in_every_size) {
       CHECK(fading[0] * 2 > fading[2] * 3);
       CHECK(call[1] * 5 > call[0] * 6 && call[1] * 5 > call[2] * 6);
     }
+}
+TEST(switch_hints_show_the_button_and_fit_every_setup) {
+  bad = pages = 0;
+  everySetup([](model::Settings s) {
+    const ui::Metrics m = ui::metrics(s);
+    for (const ui::S hint : {ui::S::HoldSwitch, ui::S::HoldForHome, ui::S::DiskModeHint}) {
+      const std::string_view words = ui::tr(hint, s.language);
+      if (words.find(ui::kSwitch) == words.npos) wrong("the Switch button is named, not shown");
+      if (ui::switchWidth(words, ui::hintFace(words, *m.body, m.textEnd - m.text)) > m.textEnd - m.text) wrong("too wide: " + std::string(words));
+    }
+  });
+  CHECK_EQ(bad, 0);
 }

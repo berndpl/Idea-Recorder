@@ -15,7 +15,7 @@ enum class S : uint16_t {
   // Settings
   Settings, Text, Layout, Radio, Sound, Battery, Storage, Sleep, Connect, Privacy, DeleteAll,
   Font, Size, Margin, Capitals, Navigation, Orientation, Ring, Home, Volume, Keys, Theme, RecordingSounds,
-  Style, TopicText, SleepAfter, SleepNow, Online, WifiSync, Reset,
+  Style, TopicText, SleepAfter, SleepNow, Online, WifiSync, Reset, Demo,
   Medium, Large, Normal, Small, None, Top, Right, Left, Portrait, Landscape, Down, On, Off, List, Hero,
   Pluck, Click, Soft, Shuffle, Topography, Halftone, Constellation,
   Dither, Burst, Few, Title, Min1, Min2, Min5, Sec30,
@@ -28,13 +28,13 @@ enum class S : uint16_t {
   Connected, Deleted, AllDeleted, NoAudio, RecFailed, StorageFull, AudioMissing, CannotPlay,
   Deleting, DeleteFailed, NoNotes, NoKnownWifi, WifiRefused, WifiNoAnswer, WifiError, Offline,
   NoWifiSaved, NoApiKey, SetupNeeded, KeyInvalid, NoCredit, ApiBusy, NoSpeech, SyncFailed,
-  Busy, RadioFailed, StationUnavailable, TranscriptionFailed, NotWritable,
+  Busy, RadioFailed, StationUnavailable, TranscriptionFailed, NotWritable, DemoFirst, DemoOn, DemoOff,
   // Explanations: safe, cause, next step
   NotesAreSafe, HelpNoKnownWifi, HelpWifiRefused, HelpWifiNoAnswer, HelpWifiError, HelpOffline,
   HelpNoWifiSaved, HelpNoApiKey, HelpKeyInvalid, HelpNoCredit, HelpApiBusy, HelpSyncFailed, HelpSetupNeeded, HelpFailed, HelpRadioWifi,
   // Connect
   OpenIdeas, OpenIdeasHelp, PairedTitle, PairedHelp, SharedNotice, JoiningWifi, AppLinked,
-  AppNotLinked, JoinRefused, JoinNotFound, JoinNoAnswer, JoinError, InvalidInput,
+  AppNotLinked, JoinRefused, JoinNotFound, JoinNoAnswer, JoinError, InvalidInput, DiskModeHint,
   // Online question
   AskOnline, AskOnlineBody, AskWaitingOne, AskWaiting, AskAccount, AskChange, No, Yes,
   // Reset

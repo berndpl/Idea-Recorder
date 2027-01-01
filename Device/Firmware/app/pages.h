@@ -14,7 +14,7 @@ enum class Item : uint8_t {
   Navigation, Orientation, Ring, Home,
   Volume, Keys, Theme, RecordingSounds,
   Style, TopicText, SleepAfter, SleepNow,
-  Online, WifiSync, Reset,
+  Online, WifiSync, Reset, Demo,
 };
 enum class Sheet : uint8_t { Main, Text, Layout, Sound, Sleep, Privacy };
 
@@ -23,6 +23,7 @@ struct Facts {
   int battery = -1, storage = -1;       // percent, -1 unknown
   std::string brief;                    // a shorter word for the same, or empty
   std::string network;                  // joined, or why not; empty if never set up
+  bool demo = false;                    // invented notes instead of the card's, until switched off or asleep
 };
 
 std::vector<Item> items(Sheet sheet, const model::Settings& s);

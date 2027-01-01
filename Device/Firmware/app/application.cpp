@@ -42,11 +42,12 @@ Application::Application(platform::Board& board, const Options& options)
     : board_(board), options_(options), name_(nameOf(board, options.name)),
       lock_(board.tasks().mutex()), changing_(board.tasks().mutex()), messagesLock_(board.tasks().mutex()),
       wake_(board.tasks().signal()), workWake_(board.tasks().signal()),
-      library_(services::makeLibrary(board)), screen_(board), speaker_(board, *library_), recorder_(board, *library_, speaker_),
+      card_(services::makeLibrary(board)), library_(std::make_unique<services::DemoLibrary>(board, *card_)), screen_(board),
+      speaker_(board, *library_), recorder_(board, *library_, speaker_),
       device_(board, *this), connection_(board, device_, *this, options.httpPort),
-      server_(board, *library_, connection_, *this, options.httpPort), link_(board, *library_, connection_, device_, *this),
-      online_(board, *library_, *this),
-      compact_(board, *library_, encoder(), [this] { return !capturing_ && !resting_ && !clearing_; }), radio_(board, *this) {
+      server_(board, *card_, connection_, *this, options.httpPort), link_(board, *card_, connection_, device_, *this),
+      online_(board, *card_, *this),
+      compact_(board, *card_, encoder(), [this] { return !capturing_ && !resting_ && !clearing_; }), radio_(board, *this) {
   std::string stored;
   if (board.store().get("settings", stored)) shared_ = model::Settings::unpack(stored);
   if (board.store().get("key", key_) && key_.size() >= 4) keyState_.configured = true, keyState_.hint = key_.substr(key_.size() - 4);
@@ -159,7 +160,12 @@ void Application::start() {
     reset(unfinished == "card");
     return;
   }
-  if (board_.power().wake() == platform::Wake::Timer) timerWake();   // sleeps again unless a button was pressed
+  // Demo lasts, as it was left, until it is switched off: through sleep, so that sleeping and waking can be filmed too,
+  // and through a restart.
+  std::string demo;
+  const platform::Wake wake = board_.power().wake();
+  if (board_.store().get("demo", demo)) library_->resume(utc());
+  if (wake == platform::Wake::Timer) timerWake();    // sleeps again unless a button was pressed
   if (battery_.mustRest()) place_ = Place::Charge;
   server_.start(), link_.start(), radio_.start();
   connection_.setSync(s_.wifiSync);
@@ -410,8 +416,7 @@ void Application::takeOutcome() {
   if (o->result == Recorder::Result::Saved) {
     clearNotice();
     savedNote_ = o->note.number;
-    online_.recorded(o->note.number);
-    compact_.want(o->note.number);
+    if (!library_->demo()) online_.recorded(o->note.number), compact_.want(o->note.number);   // Demo notes stay on the Recorder
   } else {
     const S word = o->result == Recorder::Result::NoAudio ? S::NoAudio : o->result == Recorder::Result::StorageFull ? S::StorageFull : S::RecFailed;
     say(std::string(tr(word, s_.language)));

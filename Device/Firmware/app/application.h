@@ -17,6 +17,7 @@
 #include "core/ui/screens.h"
 #include "services/ble_link.h"
 #include "services/connection.h"
+#include "services/demo_library.h"
 #include "services/device_settings.h"
 #include "services/http_server.h"
 #include "services/compact.h"
@@ -189,7 +190,8 @@ class Application final : public services::SyncHost, public services::OnlineHost
   services::KeyState keyState_;
 
   // Services, in the order in which they depend on each other.
-  std::unique_ptr<services::Library> library_;
+  std::unique_ptr<services::Library> card_;          // the owner's notes: what syncs, goes online and gets an MP3 copy
+  std::unique_ptr<services::DemoLibrary> library_;  // what the Recorder shows, plays and records: the card, or Demo
   services::Screen screen_;
   services::Speaker speaker_;
   services::Recorder recorder_;

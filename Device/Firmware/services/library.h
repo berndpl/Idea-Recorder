@@ -65,6 +65,7 @@ class Library {
   // Mounts the card and repairs what a power cut left behind. Reads the list only, not every note.
   virtual CardState open() = 0;
   virtual void close() = 0;
+  virtual bool closeForDiskMode() { return false; }
   virtual CardState state() = 0;                   // Missing as soon as an access failed for good
   virtual platform::CardInfo card() { return {}; }  // for the Storage page
 

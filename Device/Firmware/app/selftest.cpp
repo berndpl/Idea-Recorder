@@ -32,10 +32,16 @@ class Test {
 
   [[noreturn]] void all() {
     memory(), screen(), buttons(), power(), battery(), clock(), card(), light(), microphone(), speaker(), wifi(), bluetooth();
-    page(failed_.empty() ? "All parts work" : "Not all right", (failed_.empty() ? std::string("The computer shows what comes next.") : "Failed: " + failed_ + ". The computer shows what to do."), "", "");
+    const bool disk = failed_.empty() && card_ == "files" && b_.supportsDiskMode();
+    page(failed_.empty() ? "All parts work" : "Not all right",
+         disk ? "Card holds files. Press the upper button for USB Disk."
+              : (failed_.empty() ? std::string("The computer shows what comes next.") : "Failed: " + failed_ + ". The computer shows what to do."),
+         disk ? "USB Disk" : "", "");
     for (const int64_t end = now() + kOffMs; now() < end;) {
       b_.log("[Test] DONE pass=" + std::to_string(passes_) + " fail=" + std::to_string(fails_) + " card=" + card_);
-      b_.tasks().sleep(2000);
+      if (disk) {
+        if (press(2000) == 1) b_.restartInDiskMode();
+      } else b_.tasks().sleep(2000);
     }
     b_.panel().sleep();
     for (;;) b_.power().sleep(0);                    // the loop is for the compiler: a virtual call may return
@@ -54,23 +60,31 @@ class Test {
     return time_ = t, "OK";
   }
 
-  // A page: words, and beside each button what it means now. The upper button is at the upper right.
+  // A page: words, and beside each button what it means now, with an arrow to the button. Presses made before the page
+  // are dropped; a press during its refresh counts, because the words show before the refresh ends.
   bool page(const std::string& title, const std::string& words, const char* upper, const char* lower, platform::Refresh kind = platform::Refresh::Full) {
     gfx::Canvas& c = canvas_;                         // 5 KB: not on the stack
     c.clear();
     c.outline({0, 0, gfx::kSize, gfx::kSize});
     c.text(10, 26, title, font::title_m, gfx::Ink::Black);
+    // Held in Down, the buttons are on the left, as in the default Navigation::Left of a new Recorder.
     const auto hint = [&](const char* s, int y) {
-      if (*s) c.text(gfx::kSize - 8 - text::width(s, font::strong), y, s, font::strong, gfx::Ink::Black);
+      if (!*s) return;
+      for (int i = 0; i < 6; i++) c.line(4 + i, y - 7 - i, 4 + i, y - 7 + i, gfx::Ink::Black);
+      c.text(14, y, s, font::strong, gfx::Ink::Black);
     };
+    clear();
     hint(upper, 52), hint(lower, 188);
     int y = 78;
     for (const text::Line& l : text::wrap(words, font::barlow_m, 180)) {
       c.text(10, y, std::string_view(words).substr(l.start, l.length), font::barlow_m, gfx::Ink::Black), y += 20;
       if (y > 170) break;
     }
-    return b_.panel().show(c, kind);
+    gfx::rotate(c, gfx::Turn::Half, turned_);        // as a new Recorder is held: Down (model::Settings)
+    return b_.panel().show(turned_, kind);
   }
+  // Upper and lower as the Recorder is held in Down: the board's lower button is then on top.
+  static bool upperInHand(const platform::ButtonEdge& e) { return e.lower; }
   // Contacts bounce, also when let go: the press is over after 60 ms without an edge.
   void released() {
     const int64_t end = now() + 5000;
@@ -81,9 +95,8 @@ class Test {
   void clear() { for (platform::ButtonEdge e; b_.buttons().poll(e);) {} }
   // 1: upper, 0: lower, -1: nobody pressed.
   int press(int64_t limit = kAnswerMs) {
-    clear();
     for (const int64_t end = now() + limit; now() < end; b_.tasks().sleep(20))
-      for (platform::ButtonEdge e; b_.buttons().poll(e);) if (e.down) return released(), e.lower ? 0 : 1;
+      for (platform::ButtonEdge e; b_.buttons().poll(e);) if (e.down) return released(), upperInHand(e) ? 1 : 0;
     return -1;
   }
   void ask(const std::string& part, const std::string& title, const std::string& question, const std::string& good) {
@@ -217,7 +230,7 @@ class Test {
   }
 
   platform::Board& b_;
-  gfx::Canvas canvas_;
+  gfx::Canvas canvas_, turned_;
   std::atomic<int64_t> time_{0};
   int passes_ = 0, fails_ = 0;
   std::string failed_, card_ = "none";

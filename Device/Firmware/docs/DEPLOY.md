@@ -15,8 +15,8 @@ needed, and nothing here can lock the board.
 Steps 1 to 3 take about 8 minutes (estimate) and tell you whether to go on.
 
 **Words:** the *firmware* is the program inside the Recorder; an *image* is the file that holds it. The Recorder has two buttons
-on its side: the upper one is called BOOT, the lower one PWR. (Upper and lower on this page mean the board itself, with BOOT on top.
-The finished Recorder starts with its picture turned to Down, so you will hold it the other way round.) There is no reset button.
+on its side, called BOOT and PWR. Like the finished Recorder, the self-test and USB Disk show their picture turned to Down, so hold the
+Recorder with PWR on top. Upper and lower on the screen and on this page mean the buttons as you hold it. There is no reset button.
 
 ## Before you start
 
@@ -25,7 +25,7 @@ The finished Recorder starts with its picture turned to Down, so you will hold i
 2. **Put in an empty FAT32 card.** This is needed once, for the self-test. Cards up to 32 GB are FAT32 as sold.
    Larger ones must be formatted as FAT32 on a computer.
 3. **Quit Ideas** on your Mac, or it may take invented notes into your library.
-4. **Connect one Recorder** by USB, with a cable that carries data, and press its lower button once to wake it.
+4. **Connect one Recorder** by USB, with a cable that carries data, and press PWR once to wake it.
 5. **Open Terminal** in this project: type `cd` and a space, drag the folder that holds `version.txt` into the window, press
    Return.
 6. **Have the tools and the three images ready.** Whoever built the firmware on this Mac has both. Otherwise follow chapters
@@ -40,6 +40,8 @@ The finished Recorder starts with its picture turned to Down, so you will hold i
 | 2 | `tools/deploy.py backup` | Reads the whole memory twice and compares. Keeps it in `~/Recorder-Backups`. It holds your passwords: never share it. | `This is the ORIGINAL` | 3 min |
 | 3 | `tools/deploy.py selftest` | Installs a small test program. It tries 12 parts and asks you to press, look and listen. | `All parts work and the card is empty` | 4 min |
 | 4 | `tools/deploy.py install release` | Installs the image for daily use. | `it should show Record`, and it does | 1 min |
+
+If all hardware checks pass but the card contains files, the self-test offers **USB Disk** on the upper button. This lets you copy files off the card without a reader. If you deliberately want to reuse the card empty, clear its files on the computer after backing up what you want to keep. Eject the disk, hold the lower button for a second and let go, then repeat step 3. USB Disk never clears the card by itself.
 
 Your notes on the card and your settings are never part of an installation.
 
@@ -66,7 +68,7 @@ Then put your old card back in. This needs the two files with `ORIGINAL` in thei
 
 | You see | Do |
 |---|---|
-| `No Recorder found` | Press the lower button once and repeat the step. Try another cable and USB port. Still nothing: see "Start by hand" below. |
+| `No Recorder found` | Press PWR once and repeat the step. Try another cable and USB port. Still nothing: see "Start by hand" below. |
 | `Several boards` | Unplug the others. Or repeat the step with the name it shows, such as `tools/deploy.py check --port /dev/cu.usbmodem101`. |
 | A part fails in step 3 | Repeat step 3 once. If it fails again, do not install: `tools/deploy.py restore`, and keep the lines you saw. |
 | The screen stays white or old after step 4 | Wait 10 seconds, then restart it with `tools/deploy.py check` and ignore what it names as next. Still nothing: `tools/deploy.py restore`. |
@@ -76,7 +78,7 @@ Then put your old card back in. This needs the two files with `ORIGINAL` in thei
 | `usage:` and `invalid choice` | The command has a typing mistake. Copy it from the table. |
 
 **Start by hand,** if the computer cannot reach the Recorder at all: unplug the cable, disconnect the battery for 10 seconds, hold
-the upper button, connect the cable, let go. Now the Recorder only waits for the computer. Repeat the step, and connect the
+BOOT, connect the cable, let go. Now the Recorder only waits for the computer. Repeat the step, and connect the
 battery again at the end.
 
 ## Good to know

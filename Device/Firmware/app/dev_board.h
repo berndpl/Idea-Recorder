@@ -21,6 +21,8 @@ class DevBoard final : public platform::Board, private Console {
   platform::Light& light() override { return real_.light(); }
   platform::Audio& audio() override { return audio_; }
   platform::Card& card() override { return real_.card(); }
+  bool supportsDiskMode() const override { return real_.supportsDiskMode(); }
+  void restartInDiskMode(bool german, uint8_t turn) override { real_.restartInDiskMode(german, turn); }
   platform::Store& store() override { return real_.store(); }
   platform::Power& power() override { return power_; }
   platform::Wifi& wifi() override { return real_.wifi(); }

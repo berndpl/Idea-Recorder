@@ -89,6 +89,7 @@ struct Message {                   // explanations, Connect, questions, start-up
   std::vector<std::string> choices;  // rows below the text
   int focus = -1;
   bool centered = false;
+  std::string footer;               // at the bottom, set apart by a line, as the Settings row of an empty Home
 };
 struct RadioPage { std::string station, title; int volume = 80; };
 struct NoCard { std::string text; };

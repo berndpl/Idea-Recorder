@@ -229,6 +229,9 @@ class Board {
   virtual Light& light() = 0;
   virtual Audio& audio() = 0;
   virtual Card& card() = 0;
+  virtual bool supportsDiskMode() const { return false; }
+  // turn: gfx::Turn of the interface; 2 (Down) is how a new Recorder is held.
+  virtual void restartInDiskMode(bool /*german*/ = false, uint8_t /*turn*/ = 2) {}
   virtual Store& store() = 0;
   virtual Power& power() = 0;
   virtual Wifi& wifi() = 0;

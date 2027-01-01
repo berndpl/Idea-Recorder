@@ -41,6 +41,8 @@ the code. The licenses of the other four reserve no name.
 |---|---|---|
 | ESP-IDF itself, and the libraries for Wi-Fi (ec08f0ce), radio (20f1db05), coexistence (c758e7b5) and the Bluetooth controller (0a08c4b3) that Espressif gives out as finished files | v6.1.1 | Apache-2.0, [text](licenses/apache-2.0.txt) |
 | espressif/mdns, from components.espressif.com | 1.16.1, commit 890f820c | Apache-2.0 |
+| Espressif `esp_tinyusb`, from the [Espressif Component Registry](https://components.espressif.com/components/espressif/esp_tinyusb), used in `boards/waveshare_154/idf/disk_mode.cpp` and `boards/waveshare_154/idf/card.cpp` | 3.0.1 | Apache-2.0, [text](licenses/apache-2.0.txt) |
+| TinyUSB, by Ha Thach and contributors, bundled by `esp_tinyusb` | bundled with 3.0.1 | MIT, [text](licenses/tinyusb.txt) |
 | Mbed TLS with TF-PSA-Crypto | commit ce3f3485 | Apache-2.0 or GPL-2.0-or-later. **Used under Apache-2.0.** |
 | Apache Mynewt NimBLE | commit 544bb668 | Apache-2.0, [notice](licenses/nimble-notice.txt) |
 | TinyCrypt, by Intel, inside NimBLE | as in NimBLE | BSD 3-clause, [text](licenses/tinycrypt.txt) |

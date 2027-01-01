@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2 (build 11), 2027-01-01
+
+- Build 10 was signed without the sandbox, so it looked for notes in an empty place. This build reads them where they always were.
+- One OpenAI key for all your Recorders: add it once, and Ideas gives it to every other Recorder that has none or a different one.
+
 ## 1.2 (build 9), 2026-12-31
 
 First public download, for the Mac. What Ideas does:

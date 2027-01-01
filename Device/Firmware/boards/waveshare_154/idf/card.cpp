@@ -4,11 +4,11 @@
 
 #include "boards/waveshare_154/facts.h"
 #include "boards/waveshare_154/idf/parts.h"
+#include "boards/waveshare_154/idf/sd_card.h"
 #include "driver/sdmmc_host.h"
 #include "esp_attr.h"
 #include "esp_memory_utils.h"
 #include "sd_protocol_defs.h"
-#include "sdmmc_cmd.h"
 
 namespace w154 {
 namespace {
@@ -19,6 +19,10 @@ DMA_ATTR uint8_t g_bounce[kBounce * platform::kSector];
 
 class SdCard final : public platform::Card {
  public:
+  sdmmc_card_t* openForUsb() {
+    platform::CardInfo info;
+    return open(info) ? &card_ : nullptr;
+  }
   bool open(platform::CardInfo& info) override {
     platform::Lock l(*lock_);
     shut();
@@ -96,11 +100,13 @@ class SdCard final : public platform::Card {
   sdmmc_card_t card_ = {};
   bool host_ = false, ready_ = false;
 };
-}  // namespace
-
-platform::Card& card() {
+SdCard& sdCard() {
   static SdCard c;
   return c;
 }
+}  // namespace
+
+platform::Card& card() { return sdCard(); }
+sdmmc_card_t* openDiskCard() { return sdCard().openForUsb(); }
 
 }  // namespace w154

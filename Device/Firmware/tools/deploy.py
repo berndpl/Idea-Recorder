@@ -354,18 +354,26 @@ def selftest(board, args):
     say("\nThe Recorder now tries its parts one by one. Look at its screen, listen, and answer with its two buttons.\n")
     link = board.link("selftest")
     try:
-        link.send(f"TIME {int(time.time())}")
         end, results, done = time.time() + 600, [], None
+        clock_deadline = time.time() + 5
+        clock_sent = False
         quiet = time.time() + 90
         while not done and time.time() < end and time.time() < quiet:
             for line in link.lines(1.0):
                 quiet = time.time() + 90
+                # Sending bytes while the chip sets up its clocks can hang USB Serial/JTAG.
+                if not clock_sent and line.startswith(("[Test] ", "[Ask] ")):
+                    link.send(f"TIME {int(time.time())}")
+                    clock_sent = True
                 if line.startswith("[Ask] "):
                     say("  > " + line[6:])
                 elif line.startswith("[Test] DONE"):
                     done = dict(x.split("=") for x in line.split()[2:])
                 elif line.startswith("[Test] "):
                     results.append(line[7:]), say("  " + line[7:])
+            if not clock_sent and time.time() >= clock_deadline:
+                link.send(f"TIME {int(time.time())}")
+                clock_sent = True
     finally:
         link.close(), board.world_close()
     if not done:
